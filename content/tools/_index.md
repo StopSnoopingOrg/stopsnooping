@@ -19,10 +19,10 @@ An index of vetted tools and services evaluated against our 4-tier privacy and s
 
 | Provider | Tier | Notes | Recommended |
 | :--- | :---: | :--- | :---: |
-| **[Porkbun](https://porkbun.com/?ref=stopsnooping)** | T4 | Free WHOIS privacy, at-cost renewals | <span title="Recommended by Stop Snooping">Yes</span> |
-| **[Cloudflare](https://www.cloudflare.com/products/registrar/)** | T4 | Zero markup wholesale domain pricing | <span title="Recommended by Stop Snooping">Yes</span> |
-| **[Namecheap](https://www.namecheap.com/)** | T4 | Established registrar with free privacy | — |
-| **[Infomaniak](https://www.infomaniak.com/)** | T4 | Swiss jurisdiction & EU privacy | — |
+| **[Porkbun](https://porkbun.com/?ref=stopsnooping)** | T3 | Free WHOIS privacy, at-cost renewals | <span title="Recommended by Stop Snooping">Yes</span> |
+| **[Cloudflare](https://www.cloudflare.com/products/registrar/)** | T3 | Zero markup wholesale domain pricing | <span title="Recommended by Stop Snooping">Yes</span> |
+| **[Namecheap](https://www.namecheap.com/)** | T3 | Established registrar with free privacy | — |
+| **[Infomaniak](https://www.infomaniak.com/)** | T3 | Swiss jurisdiction & EU privacy | — |
 | **[Njalla](https://njal.la/)** | T4 | Anonymous privacy-shield proxy | — |
 
 ---
