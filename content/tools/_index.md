@@ -3,9 +3,15 @@ title: "Tools & Recommended Providers"
 description: "Vetted digital privacy tools, domain registrars, and encrypted providers evaluated against our 4-tier matrix."
 ---
 
-# Tools & Recommended Providers
+A index of tools and services evaluated against our 4-tier privacy and security matrix.
 
-A vetted index of privacy tools, custom domain registrars, and zero-access providers.
+---
+
+### Matrix Legend
+- **T1 (Exposed)**: Not recommended.
+- **T2 (Basic)**: Better than nothing but not ideal.
+- **T3 (Advanced)**: Goldilocks zone - Good enough.
+- **T4 (Private)**: Maximum privacy and security.
 
 ---
 
@@ -50,11 +56,3 @@ A vetted index of privacy tools, custom domain registrars, and zero-access provi
 | **[Bitwarden](https://bitwarden.com/?ref=stopsnooping)** | Yes | — | ✓ | ✓ | ✓ | Open-source, audited, zero-knowledge vault |
 | **[KeePassXC](https://keepassxc.org/)** | Yes | — | — | ✓ | ✓ | 100% offline local encrypted database |
 | **[YubiKey](https://www.yubico.com/)** | Yes | — | — | ✓ | ✓ | FIDO2/WebAuthn hardware security keys |
-
----
-
-### Matrix Legend
-- **T1 (Exposed)**: Not recommended.
-- **T2 (Basic)**: Better than nothing but not ideal.
-- **T3 (Advanced)**: Goldilocks zone - Good enough.
-- **T4 (Private)**: Maximum privacy and security.

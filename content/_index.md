@@ -3,9 +3,9 @@ title: "Stop Snooping"
 description: "Free, strong, and pragmatic privacy advice. Learn to defend your digital identity across 4 actionable tiers."
 ---
 
-# Stop leaking your identity.
+# Take back your privacy. Secure your digital identity. Stop the Snooping.
 
-Free, practical, and independent privacy advice. Every guide evaluates topics across our 4-tier scale—from default exposures to hardened zero-knowledge setups.
+Free, practical, and independent privacy and security advice. Every guide evaluates topics across our 4-tier scale—from default exposures to hardened setups privacy and security focused setup.
 
 ---
 
