@@ -8,10 +8,10 @@ A index of tools and services evaluated against our 4-tier privacy and security 
 ---
 
 ### Matrix Legend
-- **T1 (Exposed)**: Not recommended.
-- **T2 (Basic)**: Better than nothing but not ideal.
-- **T3 (Advanced)**: Goldilocks zone - Good enough.
-- **T4 (Private)**: Maximum privacy and security.
+- **Exposed (T1)**: Not recommended.
+- **Basic (T2)**: Better than nothing but not ideal.
+- **Advanced (T3)**: Goldilocks zone - Good enough.
+- **Secure (T4)**: Maximum privacy and security.
 
 ---
 
