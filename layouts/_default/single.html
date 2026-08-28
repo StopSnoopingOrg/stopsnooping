@@ -1,9 +1,11 @@
 {{ define "main" }}
 <article>
   <header style="border-bottom: none; margin-bottom: 1.5rem; padding-bottom: 0;">
-    <div style="font-size: 0.85rem; color: var(--text-muted); font-family: monospace; margin-bottom: 0.5rem;">
-      {{ .Date.Format "January 2, 2006" }} • {{ .ReadingTime }} min read
-    </div>
+    {{ if eq .Section "articles" }}
+      <div style="font-size: 0.85rem; color: var(--text-muted); font-family: monospace; margin-bottom: 0.5rem;">
+        {{ .Date.Format "January 2, 2006" }} • {{ .ReadingTime }} min read
+      </div>
+    {{ end }}
     <h1 style="margin-bottom: 0.75rem;">{{ .Title }}</h1>
     {{ with .Params.summary }}
       <p style="font-size: 1.1rem; color: var(--text-muted); margin-top: 0; line-height: 1.5;">
@@ -12,37 +14,40 @@
     {{ end }}
   </header>
 
-  <!-- Interactive Reading Controls Bar -->
-  <div class="reading-controls">
-    <div class="control-row">
-      <span class="control-label">🛡️ Filter View:</span>
-      <div class="tier-buttons">
-        <button type="button" class="tier-btn active" data-tier="all">All Tiers</button>
-        <button type="button" class="tier-btn" data-tier="1">Tier 1: Exposed</button>
-        <button type="button" class="tier-btn" data-tier="2">Tier 2: Masked</button>
-        <button type="button" class="tier-btn" data-tier="3">Tier 3: Isolated</button>
-        <button type="button" class="tier-btn" data-tier="4">Tier 4: Maximalist</button>
+  {{ if eq .Section "articles" }}
+    <!-- Interactive Reading Controls Bar (Articles only) -->
+    <div class="reading-controls">
+      <div class="control-row">
+        <span class="control-label">🛡️ Filter View:</span>
+        <div class="tier-buttons">
+          <button type="button" class="tier-btn active" data-tier="all">All Tiers</button>
+          <button type="button" class="tier-btn" data-tier="1">Tier 1: Exposed</button>
+          <button type="button" class="tier-btn" data-tier="2">Tier 2: Masked</button>
+          <button type="button" class="tier-btn" data-tier="3">Tier 3: Isolated</button>
+          <button type="button" class="tier-btn" data-tier="4">Tier 4: Maximalist</button>
+        </div>
+      </div>
+      <div class="control-row" style="margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px dashed var(--border);">
+        <span class="control-label">⚙️ Technical Depth:</span>
+        <label class="tech-toggle-label">
+          <input type="checkbox" id="tech-checkbox" style="cursor: pointer;">
+          <span>Show technical deep-dives & DNS specs</span>
+        </label>
       </div>
     </div>
-    <div class="control-row" style="margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px dashed var(--border);">
-      <span class="control-label">⚙️ Technical Depth:</span>
-      <label class="tech-toggle-label">
-        <input type="checkbox" id="tech-checkbox" style="cursor: pointer;">
-        <span>Show technical deep-dives & DNS specs</span>
-      </label>
-    </div>
-  </div>
+  {{ end }}
 
-  <!-- Main Article Body -->
+  <!-- Main Body Content -->
   <div class="article-content">
     {{ .Content }}
   </div>
 
-  <hr>
-
-  <div style="font-size: 0.9rem; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-    <a href="/articles/">← Back to all articles</a>
-    <span>Updated: {{ .Date.Format "2006-01-02" }}</span>
-  </div>
+  {{ if eq .Section "articles" }}
+    <hr>
+    <div style="font-size: 0.9rem; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <a href="/articles/">← Back to all articles</a>
+      <span>Updated: {{ .Date.Format "2006-01-02" }}</span>
+    </div>
+  {{ end }}
 </article>
 {{ end }}
