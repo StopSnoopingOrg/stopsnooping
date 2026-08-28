@@ -15,7 +15,7 @@ Every topic is evaluated against our 4-tier framework:
 
 | Tier | Philosophy & Posture | Verdict |
 | :--- | :--- | :---: |
-| **Tier 1: Exposed** | Default settings and bad practices; baseline vulnerability with zero blast radius containment | Avoid (High risk) |
-| **Tier 2: Basic** | Very basic privacy settings and low-friction band-aids; temporary workarounds | Minimal defense |
-| **Tier 3: Advanced** | Solid foundation of owned domains, independent routing, and segregated aliases | Recommended standard |
-| **Tier 4: Private** | Highest level of protection; zero-knowledge cryptography and strict persona isolation | Maximum privacy |
+| **Exposed** | Default settings and bad practices; baseline vulnerability with zero containment | Avoid (High risk) |
+| **Basic** | Very basic settings and low-friction band-aids; temporary workarounds | Minimal defense |
+| **Advanced** | Solid and often the most practical approach to privacy and security | Recommended standard |
+| **Secure** | Highest level of protection; often at the cost of convenience and usability | Maximum security |

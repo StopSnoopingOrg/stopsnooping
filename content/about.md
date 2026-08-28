@@ -19,7 +19,7 @@ Every article evaluates topics on a 4-tier scale of privacy and security. The ti
 
 - **Tier 3: Advanced** — Good privacy and security practices; a solid foundation for protecting your data and online presence. Often the golilocks zone between usability and security. **Most people should aim for this level.**
 
-- **Tier 4: Private** — Privacy and security at all cost; the highest level of protection available. This level usually requires technical knowledge and quite some effort to maintain, often introduces a lot of inconvenience.
+- **Tier 4: Secure** — Privacy and security at all cost; the highest level of protection available. This level usually requires technical knowledge and quite some effort to maintain, often introduces a lot of inconvenience.
 
 ---
 
@@ -36,13 +36,15 @@ Every article evaluates topics on a 4-tier scale of privacy and security. The ti
 >Stop Snooping is **100% open source**[^2]
 >
 >We run **zero** tracking scripts and zero analytics cookies.
+>
+>We do our best to stay as agnostic as possible when recommending products or services.
+>
+>We try to give you the broadest range of options and let you make your own decision.
+>
+>If we provide a recommendation, it is based on our own experience and research.
 
-We do our best to stay as agnostic as possible when recommending products or services. We try to give you the broadest range of options and let you make your own decision.
+For any feedback, questions or concerns please reach out to us at [contact@stopsnooping.org](mailto:contact@stopsnooping.org)
 
-If we provide a recommendation, it is based on our own experience and research.
+[^1]: We may provide referral links to products and services. However we do not prioritize any company or product over another nor do we rely on income from referral links to fund our operations.
 
- [^1]: To help with hosting and domain costs we may provide referral links to products and services. We do not prioritize any company or product over another just because of a referral.
-
- [^2]: All code and content are available on our GitHub repository.
-
- For any concerns, questions, or suggestions please reach out to us at [contact@stopsnooping.org](mailto:contact@stopsnooping.org)
+[^2]: All code and content are available on our GitHub repository.
