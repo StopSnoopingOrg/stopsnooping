@@ -7,11 +7,23 @@ An index of vetted tools and services evaluated against our 4-tier privacy and s
 
 ---
 
-### Matrix Legend
+### Matrix Legend & Criteria
+
+#### Privacy Tiers
 - **Exposed (T1)**: Not recommended.
 - **Basic (T2)**: Better than nothing but not ideal.
-- **Advanced (T3)**: Goldilocks zone - Good enough.
+- **Advanced (T3)**: Goldilocks zone — Practical balance of usability and security.
 - **Secure (T4)**: Maximum privacy and security.
+
+#### Column Criteria
+- **Anonymous**: Marked **Yes** if signup and payment can be completed fully anonymously without KYC (no phone/ID verification; accepts crypto or cash).
+- **Open source**: Marked **Yes** only if the full codebase (both client applications and server/backend) is open source.
+- **Deployment**:
+  - **Cloud**: Managed exclusively on third-party cloud infrastructure.
+  - **Hybrid**: Hosted cloud service with official self-hosting options.
+  - **Self Hosted**: Dedicated self-hosted server software.
+  - **Offline**: 100% local software or physical hardware with zero cloud dependency.
+- **Recommended**: Providers vetted and recommended by Stop Snooping.
 
 ---
 
