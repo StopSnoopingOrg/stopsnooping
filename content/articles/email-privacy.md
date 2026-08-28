@@ -105,14 +105,4 @@ In Tier 3, emails forwarded through routing providers still land in Gmail/Outloo
 
 ---
 
-### Quick Setup Checklist for Tier 3
-
-1. **Get a domain**: Register a domain at the [registrar of your choice](/tools/#registrars).
-2. **Point Nameservers**: Delegate DNS to your [email routing provider](/tools/#email-routing).
-3. **Enable Email Routing**: Add your real destination email and verify the confirmation link.
-4. **Add DNS Records**: Configure inbound MX records, SPF, and DMARC.
-5. **Turn on Catch-All**: Set the catch-all rule to forward `*@yourdomain.com` to your real inbox.
-
----
-
 *See our [Tools & Recommended Providers Directory](/tools/) for vetted registrars, aliasing engines, and encrypted mailboxes.*

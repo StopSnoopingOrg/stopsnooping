@@ -14,7 +14,7 @@ A vetted index of privacy tools, custom domain registrars, and zero-access provi
 | Provider | Recommended | T1 | T2 | T3 | T4 | Notes |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **[Porkbun](https://porkbun.com/?ref=stopsnooping)** | Yes | — | — | ✓ | ✓ | Free WHOIS privacy, at-cost renewals |
-| **[Cloudflare Registrar](https://www.cloudflare.com/products/registrar/)** | Yes | — | — | ✓ | ✓ | Zero markup wholesale domain pricing |
+| **[Cloudflare](https://www.cloudflare.com/products/registrar/)** | Yes | — | — | ✓ | ✓ | Zero markup wholesale domain pricing |
 | **[Namecheap](https://www.namecheap.com/)** | Alternative | — | — | ✓ | ✓ | Established registrar with free privacy |
 | **[Infomaniak](https://www.infomaniak.com/)** | Alternative | — | — | ✓ | ✓ | Swiss jurisdiction & EU privacy |
 | **[Njalla](https://njal.la/)** | Alternative | — | — | ✓ | ✓ | Anonymous privacy-shield proxy |
@@ -25,7 +25,7 @@ A vetted index of privacy tools, custom domain registrars, and zero-access provi
 
 | Provider | Recommended | T1 | T2 | T3 | T4 | Notes |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **[Cloudflare Email Routing](https://www.cloudflare.com/products/email-routing/)** | Yes | — | — | ✓ | — | Free custom domain catch-all forwarding |
+| **[Cloudflare](https://www.cloudflare.com/products/email-routing/)** | Yes | — | — | ✓ | — | Free custom domain catch-all forwarding |
 | **[SimpleLogin](https://simplelogin.io/?ref=stopsnooping)** | Yes | — | ✓ | ✓ | ✓ | Open-source, send & receive aliases, PGP |
 | **[Addy.io](https://addy.io/)** | Alternative | — | ✓ | ✓ | ✓ | Open-source forwarding with GPG support |
 | **Apple Hide My Email** | Built-in | — | ✓ | — | — | Built into iOS/macOS, vendor-locked |
@@ -54,7 +54,7 @@ A vetted index of privacy tools, custom domain registrars, and zero-access provi
 ---
 
 ### Matrix Legend
-- **T1 (Exposed)**: Default vendor settings / Single email reuse.
-- **T2 (Basic)**: Low-friction platform relays / Temporary disposable fixes.
-- **T3 (Advanced)**: Owned custom domain / Segregated catch-all forwarding.
-- **T4 (Private)**: Sovereign end-to-end encryption / Zero-knowledge vault.
+- **T1 (Exposed)**: Not recommended.
+- **T2 (Basic)**: Better than nothing but not ideal.
+- **T3 (Advanced)**: Goldilocks zone - Good enough.
+- **T4 (Private)**: Maximum privacy and security.
