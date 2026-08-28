@@ -1,0 +1,26 @@
+baseURL = "https://stopsnooping.com/"
+locale = "en-us"
+title = "Stop Snooping"
+
+[params]
+  description = "Free, strong, and pragmatic privacy advice. Learn to defend your digital identity across 4 actionable tiers."
+  author = "Stop Snooping"
+  tagline = "Privacy without paranoia. Security without friction."
+
+[menu]
+  [[menu.main]]
+    name = "Articles"
+    url = "/articles/"
+    weight = 1
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 2
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    style = "monokai"
+    lineNos = false

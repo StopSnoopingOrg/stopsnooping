@@ -1,0 +1,6 @@
+<div class="tier-block" data-tier="{{ .Get "num" }}">
+  <div style="font-size: 0.8rem; font-family: monospace; font-weight: 700; text-transform: uppercase; margin-bottom: 0.4rem; color: var(--text-muted);">
+    {{ with .Get "tag" }}{{ . }}{{ else }}Tier {{ .Get "num" }}{{ end }}
+  </div>
+  {{ .Inner | markdownify }}
+</div>

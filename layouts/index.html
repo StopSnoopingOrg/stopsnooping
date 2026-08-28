@@ -1,0 +1,70 @@
+{{ define "main" }}
+<section style="margin-bottom: 2.5rem;">
+  <h1 style="font-size: 2.2rem; margin-bottom: 0.5rem; letter-spacing: -0.02em;">
+    Stop leaking your identity.
+  </h1>
+  <p style="font-size: 1.15rem; color: var(--text-muted); line-height: 1.5; margin-top: 0;">
+    Free, opinionated, and strong privacy advice. Every guide is structured into 4 practical tiers—from basic masking to sovereign zero-knowledge setups.
+  </p>
+</section>
+
+<section style="margin-bottom: 3rem;">
+  <h2>The 4-Tier Privacy Blueprint</h2>
+  <p style="color: var(--text-muted); font-size: 0.95rem;">
+    We evaluate every privacy topic (email, passwords, browsing, 2FA) against these four standards:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Tier</th>
+        <th>Philosophy & Approach</th>
+        <th style="width: 28%;">Verdict</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong style="color: #ef4444;">Tier 1: Exposed</strong></td>
+        <td>Default settings; same primary email & password everywhere</td>
+        <td>🔴 Avoid (High risk)</td>
+      </tr>
+      <tr>
+        <td><strong style="color: #f59e0b;">Tier 2: Masked</strong></td>
+        <td>Subaddressing (<code>+</code>), temp inboxes, Apple Hide My Email</td>
+        <td>🟡 Low friction band-aids</td>
+      </tr>
+      <tr>
+        <td><strong style="color: #10b981;">Tier 3: Isolated</strong></td>
+        <td>Custom domain + Cloudflare catch-all forwarding (<code>*@domain</code>)</td>
+        <td>🟢 Recommended sweet spot</td>
+      </tr>
+      <tr>
+        <td><strong style="color: #a855f7;">Tier 4: Sovereign</strong></td>
+        <td>Zero-access encrypted mailbox (Proton/Tuta) + dedicated persona domains</td>
+        <td>🟣 Maximum defense</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Latest Guides</h2>
+  <ul class="post-list">
+    {{ range (where .Site.RegularPages "Section" "articles") }}
+      <li class="post-item">
+        <div>
+          <a href="{{ .Permalink }}" style="font-weight: 600; font-size: 1.05rem;">
+            {{ .Title }}
+          </a>
+          {{ with .Params.summary }}
+            <p style="margin: 0.25rem 0 0 0; font-size: 0.88rem; color: var(--text-muted);">
+              {{ . }}
+            </p>
+          {{ end }}
+        </div>
+        <span class="post-date">{{ .Date.Format "2006-01-02" }}</span>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

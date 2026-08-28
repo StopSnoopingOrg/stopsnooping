@@ -1,0 +1,16 @@
+# Hugo build output
+public/
+resources/_gen/
+.hugo_build.lock
+
+# Cloudflare Wrangler
+.wrangler/
+
+# Node / Environment
+node_modules/
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
