@@ -7,23 +7,24 @@ An index of vetted tools and services evaluated against our 4-tier privacy and s
 
 ---
 
-### Matrix Legend & Criteria
+###  Legend & Criteria
 
-#### Privacy Tiers
-- **Exposed (T1)**: Not recommended.
-- **Basic (T2)**: Better than nothing but not ideal.
-- **Advanced (T3)**: Goldilocks zone — Practical balance of usability and security.
-- **Secure (T4)**: Maximum privacy and security.
-
-#### Column Criteria
-- **Anonymous**: Marked **Yes** if signup and payment can be completed fully anonymously without KYC (no phone/ID verification; accepts crypto or cash).
-- **Open source**: Marked **Yes** only if the full codebase (both client applications and server/backend) is open source.
+- **Tier**: What level of privacy or security the product or service provides:
+    - **Exposed (T1)**: Bad - Not recommended.
+    - **Basic (T2)**: Better than nothing - Not recommended.
+    - **Advanced (T3)**: Good — Balance between convenience and effectiveness.
+    - **Secure (T4)**: Best - Maximum privacy and security.
+- **Anonymous**:
+    - **Yes** if signup and payment can be completed fully anonymously without KYC (no phone/ID verification; accepts crypto or cash).
+- **Open source**:
+    - **Yes** if the full codebase (both client applications and server/backend) is open source.
 - **Deployment**:
-  - **Cloud**: Managed exclusively on third-party cloud infrastructure.
-  - **Hybrid**: Hosted cloud service with official self-hosting options.
-  - **Self Hosted**: Dedicated self-hosted server software.
-  - **Offline**: 100% local software or physical hardware with zero cloud dependency.
-- **Recommended**: Providers vetted and recommended by Stop Snooping.
+  - **Cloud**: Relies exclusively on third-party infrastructure.
+  - **Hybrid**: Third-party and self-serve options available.
+  - **Self Hosted**: No third-party dependency for usage or deployment.
+  - **Offline**: Local software or physical hardware with zero network dependency.
+- **Recommended**:
+    - **Yes** if the provider is personally recommended by Stop Snooping.
 
 ---
 
