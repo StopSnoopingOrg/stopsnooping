@@ -136,146 +136,185 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================
-  // 3. SORTABLE TABLES ENGINE
+  // 3. SORTABLE TABLES ENGINE (Tools page only, whitelisted columns)
   // ==========================================
-  const tables = document.querySelectorAll('table');
+  const isToolsPage = window.location.pathname.includes('/tools') ||
+    document.title.toLowerCase().includes('tools') ||
+    document.querySelector('main h1')?.textContent.toLowerCase().includes('tools');
 
-  function parseTier(str) {
-    const match = str.match(/T?(\d)/i);
-    return match ? parseInt(match[1], 10) : 0;
-  }
+  if (isToolsPage) {
+    const tables = document.querySelectorAll('main table');
 
-  function parseRecommended(str) {
-    const clean = str.toLowerCase();
-    return (clean.includes('yes') || clean.includes('preferred') || clean.includes('✓')) ? 1 : 0;
-  }
-
-  function getCellValue(row, colIndex) {
-    const cell = row.children[colIndex];
-    return cell ? cell.textContent.trim() : '';
-  }
-
-  tables.forEach((table) => {
-    const thead = table.querySelector('thead');
-    const tbody = table.querySelector('tbody');
-    if (!thead || !tbody) return;
-
-    const headerRow = thead.querySelector('tr');
-    if (!headerRow) return;
-
-    const headers = Array.from(headerRow.querySelectorAll('th'));
-    if (headers.length < 2) return;
-
-    // Detect column indexes for Tier, Recommended, Provider
-    let tierColIdx = -1;
-    let recColIdx = -1;
-    let providerColIdx = -1;
-
-    headers.forEach((th, idx) => {
-      const txt = th.textContent.trim().toLowerCase();
-      if (txt.includes('tier')) tierColIdx = idx;
-      if (txt.includes('recommend')) recColIdx = idx;
-      if (txt.includes('provider')) providerColIdx = idx;
-    });
-
-    function sortTableRows(colIdx, ascending, isDefaultInit = false) {
-      const rows = Array.from(tbody.querySelectorAll('tr'));
-      if (rows.length === 0) return;
-
-      rows.sort((a, b) => {
-        if (isDefaultInit && tierColIdx !== -1 && recColIdx !== -1) {
-          // Default Sort: Tier Descending -> Recommended Descending -> Provider Ascending
-          const tierA = parseTier(getCellValue(a, tierColIdx));
-          const tierB = parseTier(getCellValue(b, tierColIdx));
-          if (tierB !== tierA) return tierB - tierA; // T4 > T3 > T2 > T1
-
-          const recA = parseRecommended(getCellValue(a, recColIdx));
-          const recB = parseRecommended(getCellValue(b, recColIdx));
-          if (recB !== recA) return recB - recA; // Yes > No
-
-          if (providerColIdx !== -1) {
-            const nameA = getCellValue(a, providerColIdx);
-            const nameB = getCellValue(b, providerColIdx);
-            return nameA.localeCompare(nameB);
-          }
-          return 0;
-        }
-
-        const valA = getCellValue(a, colIdx);
-        const valB = getCellValue(b, colIdx);
-
-        if (colIdx === tierColIdx) {
-          const numA = parseTier(valA);
-          const numB = parseTier(valB);
-          if (numA !== numB) {
-            return ascending ? numA - numB : numB - numA;
-          }
-          // Secondary sort by Recommended
-          if (recColIdx !== -1) {
-            const rA = parseRecommended(getCellValue(a, recColIdx));
-            const rB = parseRecommended(getCellValue(b, recColIdx));
-            return rB - rA;
-          }
-        } else if (colIdx === recColIdx) {
-          const numA = parseRecommended(valA);
-          const numB = parseRecommended(valB);
-          if (numA !== numB) {
-            return ascending ? numA - numB : numB - numA;
-          }
-          // Secondary sort by Tier
-          if (tierColIdx !== -1) {
-            const tA = parseTier(getCellValue(a, tierColIdx));
-            const tB = parseTier(getCellValue(b, tierColIdx));
-            return tB - tA;
-          }
-        } else {
-          // Standard text comparison
-          const cmp = valA.localeCompare(valB, undefined, { numeric: true, sensitivity: 'base' });
-          return ascending ? cmp : -cmp;
-        }
-        return 0;
-      });
-
-      // Re-append rows in sorted order
-      rows.forEach((row) => tbody.appendChild(row));
-
-      // Update header indicators
-      headers.forEach((th, idx) => {
-        const icon = th.querySelector('.sort-icon');
-        if (idx === colIdx) {
-          th.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
-          if (icon) icon.textContent = ascending ? '▲' : '▼';
-        } else {
-          th.setAttribute('aria-sort', 'none');
-          if (icon) icon.textContent = '↕';
-        }
-      });
+    function parseTier(str) {
+      const match = str.match(/T?(\d)/i);
+      return match ? parseInt(match[1], 10) : 0;
     }
 
-    // Attach click listeners to headers
-    headers.forEach((th, idx) => {
-      th.classList.add('sortable-header');
-      th.setAttribute('aria-sort', 'none');
+    function parseRecommended(str) {
+      const clean = str.toLowerCase();
+      return (clean.includes('yes') || clean.includes('preferred') || clean.includes('✓')) ? 1 : 0;
+    }
 
-      let icon = th.querySelector('.sort-icon');
-      if (!icon) {
-        icon = document.createElement('span');
-        icon.className = 'sort-icon';
-        icon.setAttribute('aria-hidden', 'true');
-        icon.textContent = '↕';
-        th.appendChild(icon);
+    function getCellValue(row, colIndex) {
+      const cell = row.children[colIndex];
+      return cell ? cell.textContent.trim() : '';
+    }
+
+    tables.forEach((table) => {
+      const thead = table.querySelector('thead');
+      const tbody = table.querySelector('tbody');
+      if (!thead || !tbody) return;
+
+      const headerRow = thead.querySelector('tr');
+      if (!headerRow) return;
+
+      const headers = Array.from(headerRow.querySelectorAll('th'));
+      if (headers.length < 2) return;
+
+      // Identify column indices for Provider, Tier, Recommended
+      let providerColIdx = -1;
+      let tierColIdx = -1;
+      let recColIdx = -1;
+
+      headers.forEach((th, idx) => {
+        const txt = th.textContent.trim().toLowerCase();
+        if (txt === 'provider' || txt.startsWith('provider')) providerColIdx = idx;
+        if (txt === 'tier' || txt.startsWith('tier')) tierColIdx = idx;
+        if (txt === 'recommended' || txt.startsWith('recommended')) recColIdx = idx;
+      });
+
+      // Whitelisted columns to make sortable
+      const sortableColIndices = [providerColIdx, tierColIdx, recColIdx].filter((idx) => idx !== -1);
+      if (sortableColIndices.length === 0) return;
+
+      function updateSortIcons(activeColIdx, ascending) {
+        sortableColIndices.forEach((colIdx) => {
+          const th = headers[colIdx];
+          if (!th) return;
+          const icon = th.querySelector('.sort-icon');
+          if (colIdx === activeColIdx) {
+            th.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
+            if (icon) icon.innerHTML = ascending ? '&#x25b4;' : '&#x25be;';
+          } else {
+            th.setAttribute('aria-sort', 'none');
+            if (icon) icon.innerHTML = '&#x25b4;&#x25be;';
+          }
+        });
       }
 
-      th.addEventListener('click', () => {
-        const currentSort = th.getAttribute('aria-sort');
-        const nextAscending = currentSort === 'descending';
-        sortTableRows(idx, nextAscending, false);
-      });
-    });
+      function sortTableRows(colIdx, ascending, isDefaultInit = false) {
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        if (rows.length === 0) return;
 
-    // Run default sort on page load: Tier descending + Recommended descending
-    if (tierColIdx !== -1 && recColIdx !== -1) {
-      sortTableRows(tierColIdx, false, true);
-    }
-  });
+        rows.sort((a, b) => {
+          if (isDefaultInit && tierColIdx !== -1 && recColIdx !== -1) {
+            // Default Sort: Tier Descending -> Recommended Descending -> Provider Ascending
+            const tierA = parseTier(getCellValue(a, tierColIdx));
+            const tierB = parseTier(getCellValue(b, tierColIdx));
+            if (tierB !== tierA) return tierB - tierA; // T4 > T3 > T2 > T1
+
+            const recA = parseRecommended(getCellValue(a, recColIdx));
+            const recB = parseRecommended(getCellValue(b, recColIdx));
+            if (recB !== recA) return recB - recA; // Yes > —
+
+            if (providerColIdx !== -1) {
+              const nameA = getCellValue(a, providerColIdx);
+              const nameB = getCellValue(b, providerColIdx);
+              return nameA.localeCompare(nameB, undefined, { numeric: true, sensitivity: 'base' });
+            }
+            return 0;
+          }
+
+          const valA = getCellValue(a, colIdx);
+          const valB = getCellValue(b, colIdx);
+
+          if (colIdx === tierColIdx) {
+            const numA = parseTier(valA);
+            const numB = parseTier(valB);
+            if (numA !== numB) {
+              return ascending ? numA - numB : numB - numA;
+            }
+            // Secondary sort by Recommended (descending)
+            if (recColIdx !== -1) {
+              const rA = parseRecommended(getCellValue(a, recColIdx));
+              const rB = parseRecommended(getCellValue(b, recColIdx));
+              if (rB !== rA) return rB - rA;
+            }
+            // Tertiary sort by Provider (ascending)
+            if (providerColIdx !== -1) {
+              return getCellValue(a, providerColIdx).localeCompare(getCellValue(b, providerColIdx), undefined, { numeric: true, sensitivity: 'base' });
+            }
+          } else if (colIdx === recColIdx) {
+            const numA = parseRecommended(valA);
+            const numB = parseRecommended(valB);
+            if (numA !== numB) {
+              return ascending ? numA - numB : numB - numA;
+            }
+            // Secondary sort by Tier (descending)
+            if (tierColIdx !== -1) {
+              const tA = parseTier(getCellValue(a, tierColIdx));
+              const tB = parseTier(getCellValue(b, tierColIdx));
+              if (tB !== tA) return tB - tA;
+            }
+            // Tertiary sort by Provider (ascending)
+            if (providerColIdx !== -1) {
+              return getCellValue(a, providerColIdx).localeCompare(getCellValue(b, providerColIdx), undefined, { numeric: true, sensitivity: 'base' });
+            }
+          } else if (colIdx === providerColIdx) {
+            const cmp = valA.localeCompare(valB, undefined, { numeric: true, sensitivity: 'base' });
+            if (cmp !== 0) {
+              return ascending ? cmp : -cmp;
+            }
+            // Secondary sort by Tier (descending)
+            if (tierColIdx !== -1) {
+              const tA = parseTier(getCellValue(a, tierColIdx));
+              const tB = parseTier(getCellValue(b, tierColIdx));
+              if (tB !== tA) return tB - tA;
+            }
+          }
+          return 0;
+        });
+
+        // Re-append rows in sorted order
+        rows.forEach((row) => tbody.appendChild(row));
+
+        // Update header indicators
+        updateSortIcons(colIdx, ascending);
+      }
+
+      // Attach click listeners to whitelisted sortable headers only
+      sortableColIndices.forEach((colIdx) => {
+        const th = headers[colIdx];
+        if (!th) return;
+
+        th.classList.add('sortable-header');
+        th.setAttribute('aria-sort', 'none');
+
+        let icon = th.querySelector('.sort-icon');
+        if (!icon) {
+          icon = document.createElement('span');
+          icon.className = 'sort-icon';
+          icon.setAttribute('aria-hidden', 'true');
+          icon.innerHTML = '&#x25b4;&#x25be;';
+          th.appendChild(icon);
+        }
+
+        th.addEventListener('click', () => {
+          const currentSort = th.getAttribute('aria-sort');
+          let nextAscending;
+          if (currentSort === 'none') {
+            nextAscending = (colIdx === providerColIdx);
+          } else {
+            nextAscending = (currentSort !== 'ascending');
+          }
+          sortTableRows(colIdx, nextAscending, false);
+        });
+      });
+
+      // Default sort on load: Tier descending
+      if (tierColIdx !== -1 && recColIdx !== -1) {
+        sortTableRows(tierColIdx, false, true);
+      }
+    });
+  }
 });
