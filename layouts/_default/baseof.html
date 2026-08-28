@@ -6,55 +6,69 @@
   <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}">
   <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" type="image/png" href="/favicon.png">
   
   <!-- Open Graph -->
   <meta property="og:title" content="{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ .Site.Title }}">
   <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:image" content="{{ "/images/logo.png" | absURL }}">
+
+  <!-- Anti-Flash Theme Detection -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('stop_snooping_theme');
+      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = savedTheme ? savedTheme : (systemDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
 
   <style>
-    /* Intrinsic Clean Fluid CSS (Zero Framework Bloat, < 3KB) */
-    :root {
+    /* Intrinsic Clean Fluid CSS with Light & Dark Theme Support (< 3.5KB) */
+    :root, html[data-theme="light"] {
       --bg: #ffffff;
-      --text: #1a1a1a;
-      --text-muted: #666666;
-      --border: #e8e8e8;
-      --link: #0969da;
-      --code-bg: #f6f8fa;
-      --card-bg: #fcfcfc;
-      --t1-border: #f87171;
+      --text: #18181b;
+      --text-muted: #52525b;
+      --border: #e4e4e7;
+      --link: #0284c7;
+      --code-bg: #f4f4f5;
+      --card-bg: #fafafa;
+      --badge-bg: #f4f4f5;
+      --badge-text: #3f3f46;
+      --t1-border: #ef4444;
       --t1-bg: #fef2f2;
-      --t2-border: #fbbf24;
+      --t2-border: #f59e0b;
       --t2-bg: #fffbeb;
-      --t3-border: #34d399;
+      --t3-border: #10b981;
       --t3-bg: #ecfdf5;
-      --t4-border: #a78bfa;
+      --t4-border: #8b5cf6;
       --t4-bg: #f5f3ff;
-      --tech-border: #38bdf8;
+      --tech-border: #0284c7;
       --tech-bg: #f0f9ff;
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0d1117;
-        --text: #e6edf3;
-        --text-muted: #8b949e;
-        --border: #30363d;
-        --link: #2dd4bf;
-        --code-bg: #161b22;
-        --card-bg: #11161d;
-        --t1-border: rgba(248, 113, 113, 0.4);
-        --t1-bg: rgba(239, 68, 68, 0.08);
-        --t2-border: rgba(251, 191, 36, 0.4);
-        --t2-bg: rgba(245, 158, 11, 0.08);
-        --t3-border: rgba(52, 211, 153, 0.4);
-        --t3-bg: rgba(16, 185, 129, 0.08);
-        --t4-border: rgba(167, 139, 250, 0.4);
-        --t4-bg: rgba(168, 85, 247, 0.08);
-        --tech-border: rgba(56, 189, 248, 0.4);
-        --tech-bg: rgba(14, 165, 233, 0.08);
-      }
+    html[data-theme="dark"] {
+      --bg: #0d1117;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --border: #30363d;
+      --link: #38bdf8;
+      --code-bg: #161b22;
+      --card-bg: #121720;
+      --badge-bg: #1e2633;
+      --badge-text: #cbd5e1;
+      --t1-border: rgba(248, 113, 113, 0.4);
+      --t1-bg: rgba(239, 68, 68, 0.08);
+      --t2-border: rgba(251, 191, 36, 0.4);
+      --t2-bg: rgba(245, 158, 11, 0.08);
+      --t3-border: rgba(52, 211, 153, 0.4);
+      --t3-bg: rgba(16, 185, 129, 0.08);
+      --t4-border: rgba(167, 139, 250, 0.4);
+      --t4-bg: rgba(168, 85, 247, 0.08);
+      --tech-border: rgba(56, 189, 248, 0.4);
+      --tech-bg: rgba(14, 165, 233, 0.08);
     }
 
     * { box-sizing: border-box; }
@@ -66,6 +80,7 @@
       margin: 0;
       padding: 0;
       font-size: 16px;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .container {
@@ -90,29 +105,64 @@
     }
     .brand {
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       text-decoration: none;
       color: var(--text);
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.5rem;
+    }
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      object-fit: contain;
+      display: inline-block;
     }
     .brand span { color: #10b981; }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
     .nav-links {
       display: flex;
-      gap: 1.25rem;
+      gap: 1.15rem;
       list-style: none;
       margin: 0;
       padding: 0;
+      align-items: center;
     }
     .nav-links a {
       color: var(--text-muted);
       text-decoration: none;
       font-size: 0.95rem;
       font-weight: 500;
+      transition: color 0.15s ease;
     }
     .nav-links a:hover {
       color: var(--text);
+    }
+
+    /* Theme Switcher Button */
+    .theme-toggle-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.35rem 0.55rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .theme-toggle-btn:hover {
+      border-color: var(--text-muted);
+      background-color: var(--badge-bg);
     }
 
     /* Content Typography */
@@ -264,18 +314,41 @@
       font-size: 0.78rem;
       font-family: monospace;
       font-weight: 700;
-      color: #0284c7;
+      color: var(--tech-border);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       margin-bottom: 0.4rem;
     }
-    @media (prefers-color-scheme: dark) {
-      .tech-header { color: #38bdf8; }
-    }
 
-    /* Hide tech blocks when technical mode is unchecked */
     body:not(.show-technical) .tech-block {
       display: none;
+    }
+
+    /* Tools Directory Specific Styling */
+    .tool-category-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+      background-color: var(--card-bg);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-family: monospace;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--border);
+      vertical-align: middle;
+      margin-left: 0.35rem;
+    }
+    .badge-recommended {
+      background-color: var(--t3-bg);
+      color: var(--t3-border);
+      border-color: var(--t3-border);
     }
 
     /* Post Archive List */
@@ -314,13 +387,19 @@
     <header>
       <nav>
         <a href="/" class="brand">
-          stop<span>snooping</span>
+          <img src="/images/logo.png" alt="Stop Snooping Logo" class="brand-logo" width="28" height="28">
+          <span>stop</span>snooping
         </a>
-        <ul class="nav-links">
-          {{ range .Site.Menus.main }}
-            <li><a href="{{ .URL }}">{{ .Name }}</a></li>
-          {{ end }}
-        </ul>
+        <div class="nav-right">
+          <ul class="nav-links">
+            {{ range .Site.Menus.main }}
+              <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+            {{ end }}
+          </ul>
+          <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme" title="Toggle light/dark theme">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
       </nav>
     </header>
 
@@ -333,7 +412,7 @@
         <strong>Stop Snooping</strong> — Free, pragmatic privacy advice. 0 trackers. 0 ads.
       </p>
       <p style="font-size: 0.8rem; margin-top: 0;">
-        Some links are affiliate links (like Porkbun and Proton) that help keep this site free.
+        We independently test all recommendations. See our <a href="/tools/">Tools & Providers Directory</a> for preferred privacy tools.
       </p>
     </footer>
   </div>

@@ -10,9 +10,9 @@ Technical reference, architecture overview, and maintenance workflows for [stops
 - **Hosting Target**: [Cloudflare Pages](https://pages.cloudflare.com/)
 - **Deployment Tool**: [Cloudflare Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/)
 - **Frontend Architecture**: 
-  - Pure semantic HTML5 + single fluid CSS layout (`< 3KB` embedded in `layouts/_default/baseof.html`).
-  - Native dark/light mode via CSS `prefers-color-scheme`.
-  - Progressive enhancement JavaScript (`static/js/reader-controls.js`, `~1KB`) for interactive Tier 4 filtering and technical depth toggle.
+  - Pure semantic HTML5 + single fluid CSS layout (`< 3.5KB` embedded in `layouts/_default/baseof.html`).
+  - **Light & Dark Theme Engine**: Anti-flash script in `<head>`, OS `prefers-color-scheme` auto-detection, manual toggle button (☀️ / 🌙), and `localStorage` persistence.
+  - **Progressive Enhancement JavaScript** (`static/js/reader-controls.js`, `~1.5KB`) for theme switching, interactive 4-tier filtering, and technical depth toggling.
 - **Dependencies**: Zero npm/node_modules runtime dependencies.
 
 ---
@@ -34,7 +34,7 @@ Run these helper scripts directly from the project root. You do not need to memo
 
 ```
 stopsnooping/
-├── hugo.toml                    # Core Hugo configuration & menus
+├── hugo.toml                    # Core Hugo configuration & menus (Home, Articles, Tools, About)
 ├── wrangler.toml                # Cloudflare Pages deployment configuration
 ├── deploy.sh                    # One-command build & Wrangler deploy script
 ├── new_article.sh               # Interactive new article creation wizard
@@ -43,62 +43,53 @@ stopsnooping/
 ├── content/
 │   ├── _index.md                # Homepage content
 │   ├── about.md                 # About & Monetization disclosure
+│   ├── tools/
+│   │   └── _index.md            # Categorized Tools Directory (#registrars, #email-routing, etc.)
 │   └── articles/
 │       ├── _index.md            # Articles section index
 │       └── email-privacy.md     # Article markdown files
 ├── layouts/
 │   ├── index.html               # Homepage layout
 │   ├── _default/
-│   │   ├── baseof.html          # Fluid HTML shell + embedded lightweight CSS
+│   │   ├── baseof.html          # Fluid HTML shell + embedded lightweight CSS + theme toggle
 │   │   ├── list.html            # Chronological list layout
 │   │   └── single.html          # Article single layout + reading control bar
 │   └── shortcodes/
 │       ├── tier.html            # Shortcode: {{< tier num="1-4" tag="..." >}}
 │       └── tech.html            # Shortcode: {{< tech >}}
 ├── static/
+│   ├── favicon.png              # Site favicon
+│   ├── images/
+│   │   ├── logo.png             # Logo mark
+│   │   └── logo_text.png        # Logo mark with text
 │   └── js/
-│       └── reader-controls.js   # Progressive enhancement controller
+│       └── reader-controls.js   # Progressive enhancement controller (Theme, Tiers, Tech)
 └── public/                      # Compiled production static files (git-ignored)
 ```
 
 ---
 
-## 📝 Writing Articles & Shortcode Reference
+## 📝 Writing Articles & Linking to Tools
 
-Every article in `content/articles/` is written in Markdown and supports two custom Hugo shortcodes:
+Every article in `content/articles/` is written in Markdown and remains **provider-agnostic**. Instead of hardcoding specific service providers in the text, use contextual anchor links to the **Tools & Recommended Providers Directory**:
 
-### 1. The `tier` Shortcode
-Wraps advice inside a styled, filterable tier container (`1`, `2`, `3`, or `4`):
+- Registrar references: `[registrar of your choice](/tools/#registrars)`
+- Email routing references: `[email routing provider](/tools/#email-routing)`
+- Encrypted mail references: `[encrypted email provider](/tools/#encrypted-email)`
+- Password managers & 2FA: `[password manager](/tools/#password-managers)`
 
-```markdown
-{{< tier num="3" tag="Tier 3: Privacy with Convenience" >}}
-### Your Title Here
-Content for Tier 3...
-{{< /tier >}}
-```
-
-### 2. The `tech` Shortcode
-Wraps deep-dive specifications (raw DNS tables, RFC syntax, encryption mechanics) that are dynamically toggled by the **Technical Depth** checkbox:
-
-```markdown
-{{< tech >}}
-#### Technical DNS Specification:
-- **MX**: `route1.mx.cloudflare.net` (Priority 45)
-- **SPF**: `v=spf1 include:_spf.mx.cloudflare.net ~all`
-- **DMARC**: `v=DMARC1; p=reject; sp=reject; adkim=r; aspf=r;`
-{{< /tech >}}
-```
+### Custom Shortcode Reference:
+1. **Tier Blocks**: `{{< tier num="3" tag="Tier 3: Privacy with Convenience" >}} ... {{< /tier >}}`
+2. **Technical Deep-Dives**: `{{< tech >}} ... {{< /tech >}}` (dynamically toggled by the Technical Depth switch).
 
 ---
 
-## 🎛️ Interactive Reader Controls (State & URL Sync)
+## 🎛️ State Persistence & URL Sync
 
-`static/js/reader-controls.js` controls the DOM state via CSS classes and data attributes:
-
-- **Tier Filtering**: Setting a tier (`1`, `2`, `3`, `4`) applies `data-tier-filter="<num>"` to `<body>`, isolating that tier and hiding others. Selecting `all` removes the attribute.
-- **Technical Toggle**: Toggling the checkbox toggles `.show-technical` on `<body>`, which unhides `.tech-block` elements.
-- **Persistence**: Saved to `localStorage` under `stop_snooping_tier` and `stop_snooping_tech`.
-- **URL Parameters**: Syncs with browser history via `?tier=4&tech=1` for shareable links.
+`static/js/reader-controls.js` manages state across:
+- **Theme (`data-theme`)**: Persisted in `localStorage.getItem('stop_snooping_theme')`.
+- **Tier Filter (`data-tier-filter`)**: Persisted in `localStorage` and synced with `?tier=4`.
+- **Technical Mode (`.show-technical`)**: Persisted in `localStorage` and synced with `?tech=1`.
 
 ---
 
@@ -108,12 +99,8 @@ Wraps deep-dive specifications (raw DNS tables, RFC syntax, encryption mechanics
 ```bash
 ./deploy.sh
 ```
-This executes:
-1. `hugo --minify`
-2. `npx wrangler pages deploy public --project-name=stopsnooping`
 
 ### Cloudflare Pages Git Integration Settings
-If connecting via the Cloudflare Pages Dashboard / Git integration:
 - **Framework Preset**: `Hugo`
 - **Build Command**: `hugo --minify`
 - **Build Output Directory**: `public`

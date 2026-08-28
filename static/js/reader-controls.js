@@ -1,9 +1,52 @@
-// Stop Snooping - Lightweight Reader Controls (~1KB)
+// Stop Snooping - Progressive Enhancement Controller (Theme, Tiers & Technical Depth)
 document.addEventListener('DOMContentLoaded', () => {
+  // ==========================================
+  // 1. THEME TOGGLE ENGINE
+  // ==========================================
+  const themeToggleBtn = document.getElementById('theme-toggle');
+  const themeIcon = document.getElementById('theme-icon');
+
+  function getEffectiveTheme() {
+    const savedTheme = localStorage.getItem('stop_snooping_theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      return savedTheme;
+    }
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (themeIcon) {
+      themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+  }
+
+  // Initialize theme icon
+  applyTheme(getEffectiveTheme());
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme') || getEffectiveTheme();
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('stop_snooping_theme', newTheme);
+      applyTheme(newTheme);
+    });
+  }
+
+  // Listen to system changes if user hasn't explicitly set a preference
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    if (!localStorage.getItem('stop_snooping_theme')) {
+      applyTheme(e.matches ? 'dark' : 'light');
+    }
+  });
+
+  // ==========================================
+  // 2. TIER FILTER & TECHNICAL CONTROLS
+  // ==========================================
   const tierButtons = document.querySelectorAll('.tier-btn');
   const techCheckbox = document.getElementById('tech-checkbox');
 
-  // 1. Read URL Parameters and LocalStorage
+  // Read URL Parameters and LocalStorage
   const urlParams = new URLSearchParams(window.location.search);
   const urlTier = urlParams.get('tier');
   const urlTech = urlParams.get('tech');
@@ -21,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ? (urlTech === '1' || urlTech === 'true')
     : (storedTech === '1');
 
-  // 2. Apply Tier Filter
+  // Apply Tier Filter
   function setTierFilter(tier) {
     if (tier === 'all') {
       document.body.removeAttribute('data-tier-filter');
@@ -50,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.history.replaceState({}, '', currentUrl.toString());
   }
 
-  // 3. Apply Technical Depth
+  // Apply Technical Depth
   function setTechnicalMode(isTech) {
     if (isTech) {
       document.body.classList.add('show-technical');
@@ -74,11 +117,11 @@ document.addEventListener('DOMContentLoaded', () => {
     window.history.replaceState({}, '', currentUrl.toString());
   }
 
-  // 4. Initialize State
+  // Initialize Article State
   setTierFilter(initialTier);
   setTechnicalMode(initialTech);
 
-  // 5. Attach Event Listeners
+  // Attach Event Listeners
   tierButtons.forEach((btn) => {
     btn.addEventListener('click', (e) => {
       const tier = e.currentTarget.getAttribute('data-tier');

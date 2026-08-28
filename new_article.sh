@@ -142,7 +142,7 @@ Deep dive into threat modeling, encryption algorithms, and air-gapped workflows.
 
 ---
 
-*Transparency Note: Some links in this guide are affiliate links that help support Stop Snooping at zero additional cost to you.*
+*See our [Tools & Recommended Providers Directory](/tools/) for vetted tools across all privacy tiers.*
 EOF
 
 echo ""

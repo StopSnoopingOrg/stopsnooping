@@ -9,13 +9,21 @@ title = "Stop Snooping"
 
 [menu]
   [[menu.main]]
+    name = "Home"
+    url = "/"
+    weight = 1
+  [[menu.main]]
     name = "Articles"
     url = "/articles/"
-    weight = 1
+    weight = 2
+  [[menu.main]]
+    name = "Tools"
+    url = "/tools/"
+    weight = 3
   [[menu.main]]
     name = "About"
     url = "/about/"
-    weight = 2
+    weight = 4
 
 [markup]
   [markup.goldmark]

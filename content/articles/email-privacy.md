@@ -52,29 +52,27 @@ Credential stuffing bots test leaked `email:password` pairs across thousands of 
 {{< tier num="3" tag="Tier 3: Privacy with Convenience (Custom Catch-All Domain)" >}}
 ### The Recommended Standard: Owned Domain + Catch-All Routing
 
-Buy a cheap custom domain ($8–$10/year) and enable **Cloudflare Email Routing** with catch-all forwarding to your personal email.
+Buy a cheap custom domain ($8–$10/year) and enable catch-all email routing with your [DNS / email routing provider](/tools/#email-routing) to forward incoming messages to your personal inbox.
 
 **How it works:**
-1. Buy a domain (e.g. `smith-inbox.com` on [Porkbun](https://porkbun.com/?ref=stopsnooping) or [Cloudflare Registrar](https://www.cloudflare.com/products/registrar/)).
-2. Enable Cloudflare Email Routing to forward `*@smith-inbox.com` to `you@gmail.com`.
-3. Whenever a site asks for an email, create one on the spot: `amazon@smith-inbox.com`, `uber@smith-inbox.com`, `reddit@smith-inbox.com`.
+1. Register a domain at the [registrar of your choice](/tools/#registrars).
+2. Enable catch-all forwarding with your [email routing provider](/tools/#email-routing) to forward `*@yourdomain.com` to your real inbox.
+3. Whenever a site asks for an email, create one on the spot: `amazon@yourdomain.com`, `uber@yourdomain.com`, `reddit@yourdomain.com`.
 
 **Why this is the sweet spot:**
 - **Infinite instant aliases**: No need to generate them in advance.
-- **Attribution**: If you get spam sent to `linkedin@smith-inbox.com`, you know who sold your data.
-- **Granular Killswitch**: Drop spammed aliases with one click in Cloudflare without touching your real email.
+- **Attribution**: If you get spam sent to `linkedin@yourdomain.com`, you know who sold your data.
+- **Granular Killswitch**: Drop spammed aliases with one click in your routing dashboard without touching your real email.
 - **Zero Lock-in**: You own the domain; switch backend email providers anytime.
 
 {{< tech >}}
 #### Technical Implementation & DNS Configuration:
-To prevent domain spoofing and ensure deliverability, configure these DNS records in Cloudflare:
+To prevent domain spoofing and ensure deliverability, configure these DNS records with your routing provider:
 
 | Record Type | Host | Content | Priority / TTL |
 | :--- | :--- | :--- | :--- |
-| **MX** | `@` | `route1.mx.cloudflare.net` | Priority `45` |
-| **MX** | `@` | `route2.mx.cloudflare.net` | Priority `38` |
-| **MX** | `@` | `route3.mx.cloudflare.net` | Priority `76` |
-| **TXT (SPF)** | `@` | `v=spf1 include:_spf.mx.cloudflare.net ~all` | Auto |
+| **MX** | `@` | *Your provider's primary MX host* | Priority `45` |
+| **TXT (SPF)** | `@` | `v=spf1 include:_spf.yourprovider.net ~all` | Auto |
 | **TXT (DMARC)** | `_dmarc` | `v=DMARC1; p=reject; sp=reject; adkim=r; aspf=r;` | Auto |
 
 *Note on DMARC policy*: `p=reject` instructs recipient mail servers to outright drop unauthorized spoofed messages claiming to originate from your domain.
@@ -88,10 +86,10 @@ To prevent domain spoofing and ensure deliverability, configure these DNS record
 {{< tier num="4" tag="Tier 4: Maximum Privacy (Sovereign Encrypted Mailbox)" >}}
 ### Zero-Access Encrypted Mailbox + Persona Compartmentalization
 
-In Tier 3, emails forwarded through Cloudflare still land in Gmail/Outlook in cleartext, allowing Google or Microsoft to parse purchase receipts and flight itineraries.
+In Tier 3, emails forwarded through routing providers still land in Gmail/Outlook in cleartext, allowing Google or Microsoft to parse purchase receipts and flight itineraries.
 
 **Tier 4 eliminates third-party cleartext exposure:**
-- Use a dedicated zero-access encrypted provider like [Proton Mail](https://proton.me/mail?ref=stopsnooping) or [Tuta](https://tuta.com/) with your custom domain.
+- Connect your custom domain directly to a dedicated [zero-access encrypted email provider](/tools/#encrypted-email).
 - Inbound emails are immediately encrypted with your public PGP key. Even the email provider cannot read your stored messages.
 - Strict persona separation: Maintain distinct domains for legal/banking affairs versus pseudonymous online identities.
 
@@ -99,7 +97,7 @@ In Tier 3, emails forwarded through Cloudflare still land in Gmail/Outlook in cl
 #### Cryptographic Architecture & Threat Model:
 - **Zero-Access Storage**: Private keys are encrypted client-side using keys derived from your passphrase (via bcrypt/Argon2). Providers cannot comply with cleartext subpoenas for stored email bodies.
 - **Jurisdiction**: Hosted in Switzerland or Germany, outside standard 14-Eyes warrantless surveillance agreements.
-- **End-to-End PGP**: Automated encryption between Proton/Tuta users with cryptographic signature verification.
+- **End-to-End PGP**: Automated encryption between encrypted mail users with cryptographic signature verification.
 {{< /tech >}}
 
 **Verdict**: 🟣 Essential for journalists, activists, and privacy maximalists.
@@ -109,12 +107,12 @@ In Tier 3, emails forwarded through Cloudflare still land in Gmail/Outlook in cl
 
 ### Quick Setup Checklist for Tier 3
 
-1. **Get a domain**: Register a non-descript domain on [Porkbun](https://porkbun.com/?ref=stopsnooping) or [Cloudflare Registrar](https://www.cloudflare.com/products/registrar/).
-2. **Add to Cloudflare**: Point your nameservers to Cloudflare.
-3. **Enable Email Routing**: Go to **Email → Email Routing**, add your destination email, and verify the confirmation link.
-4. **Add DNS Records**: Add Cloudflare's 3 MX records, SPF, and DMARC.
+1. **Get a domain**: Register a domain at the [registrar of your choice](/tools/#registrars).
+2. **Point Nameservers**: Delegate DNS to your [email routing provider](/tools/#email-routing).
+3. **Enable Email Routing**: Add your real destination email and verify the confirmation link.
+4. **Add DNS Records**: Configure inbound MX records, SPF, and DMARC.
 5. **Turn on Catch-All**: Set the catch-all rule to forward `*@yourdomain.com` to your real inbox.
 
 ---
 
-*Transparency Note: Some links in this guide are affiliate links (like Porkbun and Proton). If you use them, we may receive a small commission at no extra cost to you, which keeps Stop Snooping 100% free and ad-free.*
+*See our [Tools & Recommended Providers Directory](/tools/) for vetted registrars, aliasing engines, and encrypted mailboxes.*
