@@ -6,16 +6,34 @@ echo "=================================================="
 echo "🚀 Stop Snooping: Building & Deploying"
 echo "=================================================="
 
-# 1. Check Hugo
+# 1. Check Prerequisites
 if ! command -v hugo &> /dev/null; then
     echo "❌ Error: Hugo is not installed or not in PATH."
     echo "   Install it with: brew install hugo"
     exit 1
 fi
 
-# 2. Build Site
+# 2. Automatically Commit Any Uncommitted Changes to Git
+COMMIT_MSG="$1"
+if [ -d ".git" ]; then
+    if [ -n "$(git status --porcelain)" ]; then
+        echo ""
+        echo "📝 Step 1: Saving uncommitted changes to Git..."
+        git add -A
+        if [ -z "$COMMIT_MSG" ]; then
+            COMMIT_MSG="Site update $(date +'%Y-%m-%d %H:%M:%S')"
+        fi
+        git commit -m "$COMMIT_MSG"
+        echo "✅ Committed: $COMMIT_MSG"
+    else
+        echo ""
+        echo "📝 Step 1: Git working tree clean (no uncommitted changes)."
+    fi
+fi
+
+# 3. Build Site with Hugo
 echo ""
-echo "📦 Step 1: Compiling static site with Hugo..."
+echo "📦 Step 2: Compiling static site with Hugo..."
 hugo --minify
 
 if [ ! -d "public" ]; then
@@ -25,14 +43,14 @@ fi
 
 echo "✅ Build complete."
 
-# 3. Deploy via Wrangler
+# 4. Deploy via Wrangler
 echo ""
-echo "☁️  Step 2: Deploying to Cloudflare Pages via Wrangler..."
+echo "☁️  Step 3: Deploying to Cloudflare Pages via Wrangler..."
 
 if command -v npx &> /dev/null; then
-    npx wrangler pages deploy public --project-name=stopsnooping "$@"
+    npx wrangler pages deploy public --project-name=stopsnooping --commit-dirty=true
 elif command -v wrangler &> /dev/null; then
-    wrangler pages deploy public --project-name=stopsnooping "$@"
+    wrangler pages deploy public --project-name=stopsnooping --commit-dirty=true
 else
     echo "❌ Error: Neither 'npx' nor 'wrangler' found in PATH."
     echo "   Please install Node.js / Wrangler to deploy."
@@ -42,5 +60,5 @@ fi
 echo ""
 echo "=================================================="
 echo "🎉 Deployment Successful!"
-echo "   Live at: https://stopsnooping.com / https://stopsnooping.pages.dev"
+echo "   Live at: https://stopsnooping.org / https://stopsnooping.com"
 echo "=================================================="
