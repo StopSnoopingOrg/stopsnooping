@@ -58,7 +58,7 @@ Detailed protocols, configuration tables, or CLI commands.
 
 ---
 
-{{< tier num="4" tag="Tier 4: Private" >}}
+{{< tier num="4" tag="Tier 4: Secure" >}}
 ### Zero-Knowledge & Cryptographic Isolation
 
 Maximum defense implementation for privacy maximalists and high-threat environments.

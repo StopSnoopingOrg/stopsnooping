@@ -83,7 +83,7 @@ To prevent domain spoofing and ensure deliverability, configure these DNS record
 
 ---
 
-{{< tier num="4" tag="Tier 4: Private" >}}
+{{< tier num="4" tag="Tier 4: Secure" >}}
 ### Zero-Access Encrypted Mailbox + Persona Compartmentalization
 
 In Tier 3, emails forwarded through routing providers still land in Gmail/Outlook in cleartext, allowing Google or Microsoft to parse purchase receipts and flight itineraries.
