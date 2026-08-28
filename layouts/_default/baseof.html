@@ -16,9 +16,8 @@
   <!-- Open Graph -->
   <meta property="og:title" content="{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ .Site.Title }}">
   <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
-  <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
-  <meta property="og:image" content="{{ "/android-chrome-512x512.png" | absURL }}">
+  <meta property="og:image" content="/android-chrome-512x512.png">
 
   <!-- Anti-Flash Theme Detection -->
   <script>
@@ -31,7 +30,7 @@
   </script>
 
   <style>
-    /* Intrinsic Clean Fluid CSS with Harmonized Logo Palette (< 3.5KB) */
+    /* Intrinsic Clean Fluid CSS with Harmonized Logical Tier Palette (< 3.5KB) */
     :root, html[data-theme="light"] {
       --bg: #ffffff;
       --text: #18181b;
@@ -43,14 +42,14 @@
       --card-bg: #fafafa;
       --badge-bg: #f4f4f5;
       --badge-text: #3f3f46;
-      --t1-border: #ef4444;
+      --t1-border: #dc2626;
       --t1-bg: #fef2f2;
-      --t2-border: #f59e0b;
-      --t2-bg: #fffbeb;
-      --t3-border: #10b981;
-      --t3-bg: #ecfdf5;
-      --t4-border: #8b5cf6;
-      --t4-bg: #f5f3ff;
+      --t2-border: #eab308;
+      --t2-bg: #fefce8;
+      --t3-border: #22c55e;
+      --t3-bg: #f0fdf4;
+      --t4-border: #15803d;
+      --t4-bg: #dcfce7;
       --tech-border: #0284c7;
       --tech-bg: #f0f9ff;
     }
@@ -66,14 +65,14 @@
       --card-bg: #121720;
       --badge-bg: #1e2633;
       --badge-text: #cbd5e1;
-      --t1-border: rgba(248, 113, 113, 0.4);
+      --t1-border: rgba(239, 68, 68, 0.5);
       --t1-bg: rgba(239, 68, 68, 0.08);
-      --t2-border: rgba(251, 191, 36, 0.4);
-      --t2-bg: rgba(245, 158, 11, 0.08);
-      --t3-border: rgba(52, 211, 153, 0.4);
-      --t3-bg: rgba(16, 185, 129, 0.08);
-      --t4-border: rgba(167, 139, 250, 0.4);
-      --t4-bg: rgba(168, 85, 247, 0.08);
+      --t2-border: rgba(234, 179, 8, 0.5);
+      --t2-bg: rgba(234, 179, 8, 0.08);
+      --t3-border: rgba(34, 197, 94, 0.5);
+      --t3-bg: rgba(34, 197, 94, 0.08);
+      --t4-border: rgba(21, 128, 61, 0.85);
+      --t4-bg: rgba(21, 128, 61, 0.16);
       --tech-border: rgba(56, 189, 248, 0.4);
       --tech-bg: rgba(14, 165, 233, 0.08);
     }
@@ -462,7 +461,7 @@
 
         <div class="footer-col footer-col-3">
           <p class="footer-desc">
-            Free, pragmatic privacy advice. 0 trackers. 0 ads. We offer independent security and privacy advice. Check our <a href="/tools/">Tools Directory</a> for options.
+            Free, pragmatic privacy advice. 0 trackers. 0 ads. We offer independent security and privacy advice. Check our <a href="/tools/">Tools Directory</a> for options and <a href="/articles/">Articles</a> for in-depth information.
           </p>
         </div>
       </div>

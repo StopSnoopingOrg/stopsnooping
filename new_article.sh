@@ -71,7 +71,7 @@ Brief introduction explaining why this topic matters and what risks users face i
 
 ---
 
-{{< tier num="1" tag="Tier 1: Exposed (Don't Do This)" >}}
+{{< tier num="1" tag="Tier 1: Exposed" >}}
 ### Current Default / Bad Practice
 
 Explanation of what most people do by default and why it fails.
@@ -87,7 +87,7 @@ Technical explanation of how adversaries or scrapers exploit this flaw.
 
 ---
 
-{{< tier num="2" tag="Tier 2: Better Than Nothing (Masked)" >}}
+{{< tier num="2" tag="Tier 2: Basic" >}}
 ### Low-Friction Fixes
 
 Explanation of basic mitigations, built-in features, and their limitations.
@@ -98,7 +98,7 @@ Explanation of basic mitigations, built-in features, and their limitations.
 
 ---
 
-{{< tier num="3" tag="Tier 3: Privacy with Convenience (Recommended)" >}}
+{{< tier num="3" tag="Tier 3: Advanced" >}}
 ### The Recommended Standard
 
 Explanation of the sweet spot combining strong security and everyday convenience.
@@ -118,7 +118,7 @@ Detailed protocols, configuration tables, or CLI commands.
 
 ---
 
-{{< tier num="4" tag="Tier 4: Maximum Privacy (Sovereign / Hardened)" >}}
+{{< tier num="4" tag="Tier 4: Private" >}}
 ### Zero-Knowledge & Cryptographic Isolation
 
 Maximum defense implementation for privacy maximalists and high-threat environments.
@@ -130,7 +130,7 @@ Maximum defense implementation for privacy maximalists and high-threat environme
 Deep dive into threat modeling, encryption algorithms, and air-gapped workflows.
 {{< /tech >}}
 
-**Verdict**: 🟣 Maximum defense.
+**Verdict**: 🌲 Maximum privacy.
 {{< /tier >}}
 
 ---

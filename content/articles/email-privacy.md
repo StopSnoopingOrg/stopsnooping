@@ -18,7 +18,7 @@ When you use `yourname@gmail.com` everywhere:
 
 ---
 
-{{< tier num="1" tag="Tier 1: Exposed (Don't Do This)" >}}
+{{< tier num="1" tag="Tier 1: Exposed" >}}
 ### Using your primary email for everything
 
 You use `yourname@gmail.com` or `yourname@outlook.com` for your bank, doctor, newsletters, and random discount pop-ups.
@@ -34,7 +34,7 @@ Credential stuffing bots test leaked `email:password` pairs across thousands of 
 
 ---
 
-{{< tier num="2" tag="Tier 2: Better Than Nothing (Masked)" >}}
+{{< tier num="2" tag="Tier 2: Basic" >}}
 ### Subaddressing (+) and Platform Relays
 
 - **Plus-Addressing (`name+store@gmail.com`)**: You add `+tag` to your username.
@@ -49,7 +49,7 @@ Credential stuffing bots test leaked `email:password` pairs across thousands of 
 
 ---
 
-{{< tier num="3" tag="Tier 3: Privacy with Convenience (Custom Catch-All Domain)" >}}
+{{< tier num="3" tag="Tier 3: Advanced" >}}
 ### The Recommended Standard: Owned Domain + Catch-All Routing
 
 Buy a cheap custom domain ($8–$10/year) and enable catch-all email routing with your [DNS / email routing provider](/tools/#email-routing) to forward incoming messages to your personal inbox.
@@ -83,7 +83,7 @@ To prevent domain spoofing and ensure deliverability, configure these DNS record
 
 ---
 
-{{< tier num="4" tag="Tier 4: Maximum Privacy (Sovereign Encrypted Mailbox)" >}}
+{{< tier num="4" tag="Tier 4: Private" >}}
 ### Zero-Access Encrypted Mailbox + Persona Compartmentalization
 
 In Tier 3, emails forwarded through routing providers still land in Gmail/Outlook in cleartext, allowing Google or Microsoft to parse purchase receipts and flight itineraries.
@@ -100,7 +100,7 @@ In Tier 3, emails forwarded through routing providers still land in Gmail/Outloo
 - **End-to-End PGP**: Automated encryption between encrypted mail users with cryptographic signature verification.
 {{< /tech >}}
 
-**Verdict**: 🟣 Essential for journalists, activists, and privacy maximalists.
+**Verdict**: 🌲 Maximum privacy for journalists, activists, and high-threat environments.
 {{< /tier >}}
 
 ---

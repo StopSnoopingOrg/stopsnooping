@@ -5,17 +5,17 @@ description: "Free, strong, and pragmatic privacy advice. Learn to defend your d
 
 # Stop leaking your identity.
 
-Free, opinionated, and strong privacy advice. Every guide is structured into 4 practical tiers—from basic masking to sovereign zero-knowledge setups.
+Free, practical, and independent privacy advice. Every guide evaluates topics across our 4-tier scale—from default exposures to hardened zero-knowledge setups.
 
 ---
 
-## The 4-Tier Privacy Blueprint
+## The 4-Tier Standard
 
-We evaluate every digital privacy topic against these four standards:
+Every topic is evaluated against our 4-tier framework:
 
 | Tier | Philosophy & Posture | Verdict |
 | :--- | :--- | :---: |
-| **Tier 1: Exposed** | Default vendor settings; single identity reused everywhere; zero blast radius protection | 🔴 Avoid *(High risk)* |
-| **Tier 2: Masked** | Basic obfuscation; platform-locked relays; temporary disposable fixes | 🟡 Low-friction band-aids |
-| **Tier 3: Isolated** | Independent infrastructure; owned custom domains; segregated aliases per service | 🟢 Recommended sweet spot |
-| **Tier 4: Sovereign** | Zero-knowledge cryptography; end-to-end encrypted storage; persona compartmentalization | 🟣 Maximum defense |
+| **Tier 1: Exposed** | Default settings and bad practices; baseline vulnerability with zero blast radius containment | 🔴 Avoid *(High risk)* |
+| **Tier 2: Basic** | Very basic privacy settings and low-friction band-aids; temporary workarounds | 🟡 Minimal defense |
+| **Tier 3: Advanced** | Solid foundation of owned domains, independent routing, and segregated aliases | 🟢 Recommended standard |
+| **Tier 4: Private** | Highest level of protection; zero-knowledge cryptography and strict persona isolation | 🌲 Maximum privacy |

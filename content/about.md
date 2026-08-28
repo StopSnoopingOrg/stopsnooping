@@ -45,4 +45,4 @@ If we provide a recommendation, it is based on our own experience and research.
 
  [^2]: All code and content are available on our GitHub repository.
 
- For any concerns, questions, or suggestions please reach out to us at [contact@stopsnooping.com](mailto:contact@stopsnooping.com)
+ For any concerns, questions, or suggestions please reach out to us at [contact@stopsnooping.org](mailto:contact@stopsnooping.org)
