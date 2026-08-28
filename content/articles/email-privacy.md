@@ -24,7 +24,7 @@ When you use `yourname@gmail.com` everywhere:
 You use `yourname@gmail.com` or `yourname@outlook.com` for your bank, doctor, newsletters, and random discount pop-ups.
 
 - **Why it fails**: Zero blast-radius containment. If one forum gets hacked, attackers know your primary email.
-- **Verdict**: 🔴 **Not Recommended**. It treats your digital identity as a public billboard.
+- **Verdict**: **Not Recommended**. It treats your digital identity as a public billboard.
 
 {{< tech >}}
 **Attack Vector Details**:
@@ -44,7 +44,7 @@ Credential stuffing bots test leaked `email:password` pairs across thousands of 
 - **Temporary Inboxes (10minutemail)**:
   - *The Risk*: Fine for downloading a one-off PDF, but never use them for accounts you care about. If you ever need a password reset or 2FA recovery code six months later, you are permanently locked out.
 
-**Verdict**: 🟡 Low friction, but provides minimal defense against serious scrapers.
+**Verdict**: Low friction, but provides minimal defense against serious scrapers.
 {{< /tier >}}
 
 ---
@@ -78,7 +78,7 @@ To prevent domain spoofing and ensure deliverability, configure these DNS record
 *Note on DMARC policy*: `p=reject` instructs recipient mail servers to outright drop unauthorized spoofed messages claiming to originate from your domain.
 {{< /tech >}}
 
-**Verdict**: 🟢 The recommended standard for 95% of users.
+**Verdict**: The recommended standard for 95% of users.
 {{< /tier >}}
 
 ---
@@ -100,7 +100,7 @@ In Tier 3, emails forwarded through routing providers still land in Gmail/Outloo
 - **End-to-End PGP**: Automated encryption between encrypted mail users with cryptographic signature verification.
 {{< /tech >}}
 
-**Verdict**: 🌲 Maximum privacy for journalists, activists, and high-threat environments.
+**Verdict**: Maximum privacy for journalists, activists, and high-threat environments.
 {{< /tier >}}
 
 ---

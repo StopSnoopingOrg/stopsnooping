@@ -1,62 +1,55 @@
 #!/usr/bin/env bash
 set -e
 
-# Stop Snooping - Interactive Article Creation Wizard
+# Stop Snooping - New Article Wizard
 echo "=================================================="
-echo "✍️  Stop Snooping: New Article Wizard"
+echo "Stop Snooping: New Article Wizard"
 echo "=================================================="
-echo ""
 
-# 1. Prompt for Title
-read -r -p "Enter Article Title (e.g. Password Managers & Passkeys): " TITLE
+# 1. Prompt for Article Title
+read -rp "Enter Article Title (e.g., Password Security 101): " TITLE
 if [ -z "$TITLE" ]; then
-    echo "❌ Error: Title cannot be empty."
+    echo "Error: Title cannot be empty."
     exit 1
 fi
 
-# 2. Derive Slug from Title
+# 2. Derive Slug / Filename
 DEFAULT_SLUG=$(echo "$TITLE" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g' | sed -E 's/^-+|-+$//g')
-read -r -p "Enter Filename Slug [default: $DEFAULT_SLUG]: " CUSTOM_SLUG
-SLUG="${CUSTOM_SLUG:-$DEFAULT_SLUG}"
+read -rp "Enter URL Slug / Filename [${DEFAULT_SLUG}]: " SLUG
+SLUG="${SLUG:-$DEFAULT_SLUG}"
 
 FILE_PATH="content/articles/${SLUG}.md"
 
-# Check if file already exists
 if [ -f "$FILE_PATH" ]; then
-    echo "❌ Error: File already exists at $FILE_PATH"
+    echo "Error: File already exists at $FILE_PATH"
     exit 1
 fi
 
-# 3. Prompt for Category
+# 3. Prompt for Summary
+read -rp "Enter a concise 1-2 sentence summary: " SUMMARY
+
+# 4. Prompt for Category
 echo ""
 echo "Select Category:"
 echo "  1) email"
-echo "  2) auth (Passwords, 2FA, Passkeys)"
-echo "  3) browsing (Browser hardening, DNS)"
-echo "  4) devices (OS, Mobile, Hardware)"
-echo "  5) storage (Cloud, Backups, Encryption)"
-read -r -p "Choose category [1-5, default: 2]: " CAT_CHOICE
+echo "  2) privacy"
+echo "  3) security"
+echo "  4) auth"
+echo "  5) custom"
+read -rp "Choice [1-5]: " CAT_CHOICE
 
-case $CAT_CHOICE in
+case "$CAT_CHOICE" in
     1) CATEGORY="email" ;;
-    2|"") CATEGORY="auth" ;;
-    3) CATEGORY="browsing" ;;
-    4) CATEGORY="devices" ;;
-    5) CATEGORY="storage" ;;
-    *) CATEGORY="general" ;;
+    2) CATEGORY="privacy" ;;
+    3) CATEGORY="security" ;;
+    4) CATEGORY="auth" ;;
+    5) read -rp "Enter custom category tag: " CATEGORY ;;
+    *) CATEGORY="privacy" ;;
 esac
 
-# 4. Prompt for Summary
-echo ""
-read -r -p "Enter Brief Summary (1-2 sentences): " SUMMARY
-if [ -z "$SUMMARY" ]; then
-    SUMMARY="A comprehensive 4-tier privacy guide for ${TITLE}."
-fi
-
-# 5. Current Date
 CURRENT_DATE=$(date +"%Y-%m-%d")
 
-# 6. Generate the Markdown File with 4-Tier & Tech Shortcode Boilerplate
+# 5. Generate Scaffolding with 4-Tier Blueprint
 cat <<EOF > "$FILE_PATH"
 ---
 title: "${TITLE}"
@@ -77,7 +70,7 @@ Brief introduction explaining why this topic matters and what risks users face i
 Explanation of what most people do by default and why it fails.
 
 - **Why it fails**: Zero blast radius protection.
-- **Verdict**: 🔴 **Not Recommended**.
+- **Verdict**: **Not Recommended**.
 
 {{< tech >}}
 **Attack Vector Details**:
@@ -93,7 +86,7 @@ Technical explanation of how adversaries or scrapers exploit this flaw.
 Explanation of basic mitigations, built-in features, and their limitations.
 
 - **Trade-offs**: Works in simple scenarios, but lacks independent sovereignty.
-- **Verdict**: 🟡 Better than nothing, but easily bypassed.
+- **Verdict**: Better than nothing, but easily bypassed.
 {{< /tier >}}
 
 ---
@@ -113,7 +106,7 @@ Explanation of the sweet spot combining strong security and everyday convenience
 Detailed protocols, configuration tables, or CLI commands.
 {{< /tech >}}
 
-**Verdict**: 🟢 The recommended standard for 95% of users.
+**Verdict**: The recommended standard for 95% of users.
 {{< /tier >}}
 
 ---
@@ -130,7 +123,7 @@ Maximum defense implementation for privacy maximalists and high-threat environme
 Deep dive into threat modeling, encryption algorithms, and air-gapped workflows.
 {{< /tech >}}
 
-**Verdict**: 🌲 Maximum privacy.
+**Verdict**: Maximum privacy.
 {{< /tier >}}
 
 ---
@@ -147,8 +140,7 @@ EOF
 
 echo ""
 echo "=================================================="
-echo "✅ Article successfully created!"
-echo "📄 File: $FILE_PATH"
-echo ""
-echo "👉 Start editing your article, then run ./dev.sh to preview it live at http://localhost:1313/"
+echo "Article successfully created!"
+echo "File: $FILE_PATH"
 echo "=================================================="
+echo "Start editing your article, then run ./dev.sh to preview it live at http://localhost:1313/"

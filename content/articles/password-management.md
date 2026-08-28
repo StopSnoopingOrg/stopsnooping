@@ -17,7 +17,7 @@ Brief introduction explaining why this topic matters and what risks users face i
 Explanation of what most people do by default and why it fails.
 
 - **Why it fails**: Zero blast radius protection.
-- **Verdict**: 🔴 **Not Recommended**.
+- **Verdict**: **Not Recommended**.
 
 {{< tech >}}
 **Attack Vector Details**:
@@ -33,7 +33,7 @@ Technical explanation of how adversaries or scrapers exploit this flaw.
 Explanation of basic mitigations, built-in features, and their limitations.
 
 - **Trade-offs**: Works in simple scenarios, but lacks independent sovereignty.
-- **Verdict**: 🟡 Better than nothing, but easily bypassed.
+- **Verdict**: Better than nothing, but easily bypassed.
 {{< /tier >}}
 
 ---
@@ -53,7 +53,7 @@ Explanation of the sweet spot combining strong security and everyday convenience
 Detailed protocols, configuration tables, or CLI commands.
 {{< /tech >}}
 
-**Verdict**: 🟢 The recommended standard for 95% of users.
+**Verdict**: The recommended standard for 95% of users.
 {{< /tier >}}
 
 ---
@@ -70,7 +70,7 @@ Maximum defense implementation for privacy maximalists and high-threat environme
 Deep dive into threat modeling, encryption algorithms, and air-gapped workflows.
 {{< /tech >}}
 
-**Verdict**: 🌲 Maximum privacy.
+**Verdict**: Maximum privacy.
 {{< /tier >}}
 
 ---

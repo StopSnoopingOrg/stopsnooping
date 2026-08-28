@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 set -e
 
-# Stop Snooping - One-Click Cloudflare Pages Deployment Script
+# Stop Snooping - Cloudflare Pages Deployment Script
 echo "=================================================="
-echo "🚀 Stop Snooping: Building & Deploying"
+echo "Stop Snooping: Building & Deploying"
 echo "=================================================="
 
 # 1. Check Prerequisites
 if ! command -v hugo &> /dev/null; then
-    echo "❌ Error: Hugo is not installed or not in PATH."
-    echo "   Install it with: brew install hugo"
+    echo "Error: Hugo is not installed or not in PATH."
+    echo "Install it with: brew install hugo"
     exit 1
 fi
 
@@ -18,47 +18,47 @@ COMMIT_MSG="$1"
 if [ -d ".git" ]; then
     if [ -n "$(git status --porcelain)" ]; then
         echo ""
-        echo "📝 Step 1: Saving uncommitted changes to Git..."
+        echo "Step 1: Saving uncommitted changes to Git..."
         git add -A
         if [ -z "$COMMIT_MSG" ]; then
             COMMIT_MSG="Site update $(date +'%Y-%m-%d %H:%M:%S')"
         fi
         git commit -m "$COMMIT_MSG"
-        echo "✅ Committed: $COMMIT_MSG"
+        echo "Committed: $COMMIT_MSG"
     else
         echo ""
-        echo "📝 Step 1: Git working tree clean (no uncommitted changes)."
+        echo "Step 1: Git working tree clean (no uncommitted changes)."
     fi
 fi
 
 # 3. Build Site with Hugo
 echo ""
-echo "📦 Step 2: Compiling static site with Hugo..."
+echo "Step 2: Compiling static site with Hugo..."
 hugo --minify
 
 if [ ! -d "public" ]; then
-    echo "❌ Error: 'public/' build directory was not generated."
+    echo "Error: 'public/' build directory was not generated."
     exit 1
 fi
 
-echo "✅ Build complete."
+echo "Build complete."
 
 # 4. Deploy via Wrangler
 echo ""
-echo "☁️  Step 3: Deploying to Cloudflare Pages via Wrangler..."
+echo "Step 3: Deploying to Cloudflare Pages via Wrangler..."
 
 if command -v npx &> /dev/null; then
     npx wrangler pages deploy public --project-name=stopsnooping --commit-dirty=true
 elif command -v wrangler &> /dev/null; then
     wrangler pages deploy public --project-name=stopsnooping --commit-dirty=true
 else
-    echo "❌ Error: Neither 'npx' nor 'wrangler' found in PATH."
-    echo "   Please install Node.js / Wrangler to deploy."
+    echo "Error: Neither 'npx' nor 'wrangler' found in PATH."
+    echo "Please install Node.js / Wrangler to deploy."
     exit 1
 fi
 
 echo ""
 echo "=================================================="
-echo "🎉 Deployment Successful!"
-echo "   Live at: https://stopsnooping.org / https://stopsnooping.com"
+echo "Deployment Successful!"
+echo "Live at: https://stopsnooping.org / https://stopsnooping.com"
 echo "=================================================="
