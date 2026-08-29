@@ -13,12 +13,19 @@ if ! command -v hugo &> /dev/null; then
     exit 1
 fi
 
-# 2. Automatically Commit Any Uncommitted Changes to Git
+# 2. Compile Tools Markdown from SQLite Database
+if [ -f "scripts/generate_tools.py" ]; then
+    echo ""
+    echo "Step 1: Compiling tools directory from SQLite database..."
+    python3 scripts/generate_tools.py
+fi
+
+# 3. Automatically Commit Any Uncommitted Changes to Git
 COMMIT_MSG="$1"
 if [ -d ".git" ]; then
     if [ -n "$(git status --porcelain)" ]; then
         echo ""
-        echo "Step 1: Saving uncommitted changes to Git..."
+        echo "Step 2: Saving uncommitted changes to Git..."
         git add -A
         if [ -z "$COMMIT_MSG" ]; then
             COMMIT_MSG="Site update $(date +'%Y-%m-%d %H:%M:%S')"
@@ -27,13 +34,13 @@ if [ -d ".git" ]; then
         echo "Committed: $COMMIT_MSG"
     else
         echo ""
-        echo "Step 1: Git working tree clean (no uncommitted changes)."
+        echo "Step 2: Git working tree clean (no uncommitted changes)."
     fi
 fi
 
-# 3. Build Site with Hugo
+# 4. Build Site with Hugo
 echo ""
-echo "Step 2: Compiling static site with Hugo..."
+echo "Step 3: Compiling static site with Hugo..."
 hugo --minify
 
 if [ ! -d "public" ]; then
@@ -43,9 +50,9 @@ fi
 
 echo "Build complete."
 
-# 4. Deploy via Wrangler
+# 5. Deploy via Wrangler
 echo ""
-echo "Step 3: Deploying to Cloudflare Pages via Wrangler..."
+echo "Step 4: Deploying to Cloudflare Pages via Wrangler..."
 
 if command -v npx &> /dev/null; then
     npx wrangler pages deploy public --project-name=stopsnooping --commit-dirty=true
