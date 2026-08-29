@@ -47,4 +47,4 @@ For any feedback, questions or concerns please reach out to us at [contact@stops
 
 [^1]: We may provide referral links to products and services. However we do not prioritize any company or product over another nor do we rely on income from referral links to fund our operations.
 
-[^2]: All code and content are available on our GitHub repository.
+[^2]: All code and content are available on our [GitHub repository](https://github.com/StopSnoopingOrg/stopsnooping).
