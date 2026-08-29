@@ -20,7 +20,7 @@ if [ -f "scripts/generate_tools.py" ]; then
     python3 scripts/generate_tools.py
 fi
 
-# 3. Automatically Commit Any Uncommitted Changes to Git
+# 3. Automatically Commit & Push Any Uncommitted Changes to Git
 COMMIT_MSG="$1"
 if [ -d ".git" ]; then
     if [ -n "$(git status --porcelain)" ]; then
@@ -35,6 +35,11 @@ if [ -d ".git" ]; then
     else
         echo ""
         echo "Step 2: Git working tree clean (no uncommitted changes)."
+    fi
+
+    if git remote | grep -q "^origin$"; then
+        echo "Pushing latest commits to GitHub (origin main)..."
+        git push origin main || echo "Notice: Git push failed, continuing deployment."
     fi
 fi
 
