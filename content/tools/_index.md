@@ -1,11 +1,9 @@
 ---
-title: "Tools & Recommended Providers"
-description: "Vetted digital privacy tools, domain registrars, and encrypted providers evaluated against our 4-tier matrix."
+title: "Tools & Providers"
+description: "Index of digital privacy tools and providers evaluated against our 4-tier privacy and security matrix."
 ---
 
-An index of vetted tools and services evaluated against our 4-tier privacy and security matrix.
-
----
+An index of tools and services evaluated against our 4-tier privacy and security matrix.
 
 ### <span id="domain-registrars">Domain Registrars</span>
 
