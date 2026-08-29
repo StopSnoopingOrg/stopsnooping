@@ -41,11 +41,11 @@ def generate_markdown():
 
     template_content = TEMPLATE_PATH.read_text(encoding="utf-8")
 
-    # Fetch active categories
+    # Fetch active and visible categories
     cursor.execute("""
         SELECT id, slug, name, description
         FROM categories
-        WHERE active = 1
+        WHERE active = 1 AND visible = 1
         ORDER BY sort_order ASC, name ASC
     """)
     categories = cursor.fetchall()
@@ -58,13 +58,13 @@ def generate_markdown():
         slug = cat["slug"]
         name = cat["name"]
 
-        # Fetch active tools for category
+        # Fetch active and visible tools for category
         cursor.execute("""
-            SELECT name, url, tier, anonymous, open_source, deployment, recommended, notes
+            SELECT name, url, tier, anonymous, open_source, deployment, platforms, recommended, notes
             FROM tools
-            WHERE category_id = ? AND active = 1
+            WHERE category_id = ? AND active = 1 AND visible = 1
             ORDER BY 
-                recommended DESC,
+                CASE recommended WHEN 'Yes' THEN 3 WHEN '—' THEN 2 WHEN 'No' THEN 1 ELSE 0 END DESC,
                 CASE tier WHEN 'T4' THEN 4 WHEN 'T3' THEN 3 WHEN 'T2' THEN 2 WHEN 'T1' THEN 1 ELSE 0 END DESC,
                 sort_order ASC,
                 name ASC
@@ -91,16 +91,25 @@ def generate_markdown():
             anon_cell = "Yes" if t["anonymous"] else "—"
             os_cell = "Yes" if t["open_source"] else "—"
             deploy_cell = t["deployment"] or "Cloud"
-            rec_cell = '<span title="Recommended by Stop Snooping">Yes</span>' if t["recommended"] else "—"
+            platform_cell = t["platforms"] or "—"
+
+            rec_val = str(t["recommended"]).strip()
+            if rec_val.lower() in ("yes", "1", "true"):
+                rec_cell = '<span title="Recommended by Stop Snooping">Yes</span>'
+            elif rec_val.lower() in ("no", "-1", "false"):
+                rec_cell = '<span title="Not recommended by Stop Snooping">No</span>'
+            else:
+                rec_cell = "—"
+
             notes_cell = t["notes"] or "—"
 
-            row_str = f"| {provider_cell} | {tier_cell} | {anon_cell} | {os_cell} | {deploy_cell} | {rec_cell} | {notes_cell} |"
+            row_str = f"| {provider_cell} | {tier_cell} | {anon_cell} | {os_cell} | {deploy_cell} | {platform_cell} | {rec_cell} | {notes_cell} |"
             rows.append(row_str)
 
         table_header = (
             f'### <span id="{slug}">{name}</span>\n\n'
-            "| Provider | Tier | Anonymous | Open source | Deployment | Recommended | Notes |\n"
-            "| :--- | :---: | :---: | :---: | :---: | :---: | :--- |\n" +
+            "| Provider | Tier | Anonymous | Open source | Deployment | Platform | Recommended | Notes |\n"
+            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |\n" +
             "\n".join(rows)
         )
         sections.append(table_header)

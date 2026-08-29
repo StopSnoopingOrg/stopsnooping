@@ -27,5 +27,8 @@ An index of vetted tools and services evaluated against our 4-tier privacy and s
   - **Hybrid**: Third-party and self-serve options available.
   - **Self Hosted**: No third-party dependency for usage or deployment.
   - **Offline**: Local software or physical hardware with zero network dependency.
+- **Platform**: Supported operating systems, browser environments, or hardware interfaces.
 - **Recommended**:
-    - **Yes** if the provider is personally recommended by Stop Snooping.
+    - **Yes**: Personally vetted and recommended by Stop Snooping.
+    - **No**: Explicitly not recommended due to privacy flaws, telemetry, or counterproductive trade-offs.
+    - **—**: Neutral / standard alternative.
