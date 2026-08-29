@@ -7,7 +7,7 @@ An index of vetted tools and services evaluated against our 4-tier privacy and s
 
 ---
 
-### <span id="registrars">Domain Registrars</span>
+### <span id="domain-registrars">Domain Registrars</span>
 
 | Provider | Tier | Anonymous | Open source | Deployment | Recommended | Notes |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -47,6 +47,13 @@ An index of vetted tools and services evaluated against our 4-tier privacy and s
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **[Bitwarden](https://bitwarden.com/?ref=stopsnooping)** | T4 | Yes | Yes | Hybrid | <span title="Recommended by Stop Snooping">Yes</span> | Open-source, audited, zero-knowledge vault |
 | **[KeePassXC](https://keepassxc.org/)** | T4 | Yes | Yes | Offline | — | 100% offline local encrypted database |
+
+---
+
+### <span id="hardware-authentication">Hardware-based Authentication</span>
+
+| Provider | Tier | Anonymous | Open source | Deployment | Recommended | Notes |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **[YubiKey](https://www.yubico.com/)** | T4 | — | — | Offline | — | FIDO2/WebAuthn hardware security keys |
 
 ---
