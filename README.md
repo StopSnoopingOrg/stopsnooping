@@ -1,107 +1,165 @@
-# Stop Snooping — Technical Documentation
+# Stop Snooping — Technical Documentation & Developer Guide
 
-Technical reference, architecture overview, and maintenance workflows for [Stop Snooping](https://stopsnooping.org).
+Technical reference, architecture overview, and database workflows for [Stop Snooping](https://stopsnooping.org).
 
 ---
 
-## Tech Stack & Architecture
+## 1. Project Overview & Mission
 
-- **Static Site Generator**: [Hugo](https://gohugo.io/) (`>= 0.140.0`, extended)
+**Stop Snooping** is an independent, ad-free, tracker-free digital privacy and security initiative. We provide practical, provider-agnostic advice structured around a 4-tier model to help people understand trade-offs between convenience and security.
+
+- **Website**: [https://stopsnooping.org](https://stopsnooping.org) / [https://stopsnooping.com](https://stopsnooping.com)
+- **GitHub**: [https://github.com/StopSnoopingOrg/stopsnooping](https://github.com/StopSnoopingOrg/stopsnooping)
+- **Organization**: [https://github.com/StopSnoopingOrg](https://github.com/StopSnoopingOrg)
+- **Contact**: [contact@stopsnooping.org](mailto:contact@stopsnooping.org)
+
+---
+
+## 2. The 4-Tier Privacy & Security Matrix
+
+All articles and comparison matrices evaluate options across 4 standardized tiers:
+
+| Tier | Level | Description | Recommendation |
+| :---: | :--- | :--- | :--- |
+| **T1** | **Exposed** | Default settings, unencrypted channels, or high-risk tracking practices. | Avoid / Not Recommended |
+| **T2** | **Basic** | Better than default, but relies on vendor-locked ecosystems or partial encryption. | Baseline only |
+| **T3** | **Advanced** | Strong privacy, audited architecture, robust encryption, and high usability. | **Recommended for most** |
+| **T4** | **Secure** | Zero-access encryption, open source, anonymous signup/payment, maximum compartmentalization. | Best for high threat models |
+
+---
+
+## 3. Tech Stack & Frontend Architecture
+
+- **Static Site Generator**: [Hugo](https://gohugo.io/) (`>= 0.140.0`, extended edition)
+- **Database Engine**: [SQLite 3](https://www.sqlite.org/) (`data/tools.db` + `data/tools.sql`)
 - **Hosting Target**: [Cloudflare Pages](https://pages.cloudflare.com/)
-- **Deployment Tool**: [Cloudflare Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/)
-- **Frontend Architecture**: 
-  - Pure semantic HTML5 + single fluid CSS layout (`< 3.5KB` embedded in `layouts/_default/baseof.html`).
-  - **Light & Dark Theme Engine**: Anti-flash script in `<head>`, OS `prefers-color-scheme` auto-detection, manual toggle button (☀️ / 🌙), and `localStorage` persistence.
-  - **Progressive Enhancement JavaScript** (`static/js/reader-controls.js`, `~1.5KB`) for theme switching, interactive 4-tier filtering, and technical depth toggling.
-- **Dependencies**: Zero npm/node_modules runtime dependencies.
+- **Deployment**: [Cloudflare Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/)
+- **Zero Runtime Dependencies**: No npm packages, frameworks, or trackers.
+- **Embedded Fluid CSS**: Minimal styling (`< 4KB`) embedded in `layouts/_default/baseof.html`.
+- **Theme Engine**: System preference auto-detection (`prefers-color-scheme`), anti-flash inline script, manual toggle (☀️ / 🌙), and `localStorage` persistence.
+- **Reader Controls**: Progressive enhancement JS (`static/js/reader-controls.js`) for dynamic Tier filtering and Technical Depth toggling.
 
 ---
 
-## Maintenance Scripts
+## 4. SQLite Tools Database & Generation Engine
 
-Run these helper scripts directly from the project root. You do not need to memorize any CLI commands.
+Comparison tables on the [Tools Page](https://stopsnooping.org/tools/) are powered by an SQLite database (`data/tools.db`) containing 240+ vetted tools across 38 categories.
 
-| Script | Purpose | Command |
+### Database Schema
+- **`categories`**: `id`, `slug`, `name`, `sort_order`, `description`, `visible` (0/1), `active` (0/1).
+- **`tools`**: `id`, `category_id`, `name`, `url`, `tier` (`T1`–`T4`), `anonymous` (0/1), `open_source` (0/1), `deployment` (`Cloud`, `Hybrid`, `Self Hosted`, `Offline`), `platforms`, `recommended` (`Yes`, `No`, `—`), `affiliate` (0/1), `visible` (0/1), `active` (0/1), `notes`, `pricing`, `jurisdiction`, `type`, `sort_order`.
+
+### Markdown Generator (`scripts/generate_tools.py`)
+- Reads active & visible entries from `data/tools.db`.
+- Compiles Markdown comparison tables into `content/tools/_index.md` using `content/tools/_index.template.md`.
+- Auto-exports `data/tools.sql` snapshot on every generation run.
+
+### Tools CLI Management (`scripts/tools_cli.py`)
+Run helper CLI commands to manage the database:
+
+```bash
+# View database statistics (visible vs hidden count, tier breakdown)
+python3 scripts/tools_cli.py stats
+
+# List categories and tool counts
+python3 scripts/tools_cli.py list
+
+# List all tools in a category
+python3 scripts/tools_cli.py list vpn
+
+# Make a category visible on the website
+python3 scripts/tools_cli.py show vpn
+
+# Hide a category from the website
+python3 scripts/tools_cli.py hide vpn
+
+# Export SQLite database to data/tools.sql
+python3 scripts/tools_cli.py export
+
+# Import SQLite database from data/tools.sql
+python3 scripts/tools_cli.py import
+```
+
+---
+
+## 5. Developer Workflows & Scripts
+
+Run these helper scripts from the repository root:
+
+| Script | Command | Purpose |
 | :--- | :--- | :--- |
-| **`./dev.sh`** | Starts local development server on `http://localhost:1313/` with live-reloading. | `./dev.sh` |
-| **`./new_article.sh`** | Interactive wizard that creates a new article with pre-configured 4-tier and tech shortcodes. | `./new_article.sh` |
-| **`./build.sh`** | Compiles and validates the static site into `public/`. | `./build.sh` |
-| **`./deploy.sh`** | Automatically commits git changes, compiles the site (`hugo --minify`), and deploys directly to Cloudflare Pages via Wrangler. | `./deploy.sh` |
+| **`dev.sh`** | `./dev.sh` | Compiles tools from DB and starts local Hugo dev server on `http://localhost:1313/`. |
+| **`build.sh`** | `./build.sh` | Compiles tools from DB and verifies Hugo static build in `public/`. |
+| **`deploy.sh`** | `./deploy.sh [message]` | Compiles tools, auto-commits git changes, pushes to GitHub (`origin main`), builds minified site, and deploys to Cloudflare Pages. |
+| **`new_article.sh`** | `./new_article.sh` | Interactive CLI wizard to scaffold a new article with pre-configured tier and technical shortcodes. |
 
 ---
 
-## Project Directory Structure
+## 6. Directory Structure
 
 ```
 stopsnooping/
-├── hugo.toml                    # Core Hugo configuration & menus (Articles, Tools, About)
-├── wrangler.toml                # Cloudflare Pages deployment configuration
-├── deploy.sh                    # One-command build & Wrangler deploy script
-├── new_article.sh               # Interactive new article creation wizard
-├── dev.sh                       # Local Hugo dev server script
-├── build.sh                     # Static build validator script
+├── hugo.toml                    # Hugo site configuration & menus
+├── wrangler.toml                # Cloudflare Pages configuration
+├── build.sh                     # Build validation script
+├── deploy.sh                    # Full commit + git push + Cloudflare deploy script
+├── dev.sh                       # Local live-reload development server
+├── new_article.sh               # New article scaffolding wizard
+├── data/
+│   ├── tools.db                 # SQLite binary database (240+ tools)
+│   └── tools.sql                # Version-controlled SQL text dump
+├── scripts/
+│   ├── generate_tools.py        # Compiles SQLite DB into content/tools/_index.md
+│   ├── init_tools_db.py         # Initializer & CSV importer
+│   └── tools_cli.py             # CLI database management & category visibility tool
 ├── content/
-│   ├── _index.md                # Homepage content in Markdown
-│   ├── about.md                 # About & Monetization disclosure
+│   ├── _index.md                # Homepage content
+│   ├── about.md                 # About page & transparency policy
 │   ├── tools/
-│   │   └── _index.md            # Categorized Tools Directory (#registrars, #email-routing, etc.)
+│   │   ├── _index.template.md   # Base template for tools page
+│   │   └── _index.md            # Auto-generated tools directory page
 │   └── articles/
-│       ├── _index.md            # Articles section index
-│       └── email-privacy.md     # Article markdown files
+│       ├── _index.md            # Articles list index
+│       ├── email-privacy.md     # Email Privacy Guide
+│       └── password-management.md # Password Management Guide
 ├── layouts/
 │   ├── index.html               # Homepage layout
 │   ├── _default/
-│   │   ├── baseof.html          # Fluid HTML shell + embedded lightweight CSS + theme toggle
-│   │   ├── list.html            # Chronological list layout
-│   │   └── single.html          # Article single layout + reading control bar
+│   │   ├── baseof.html          # Base HTML skeleton + embedded CSS + theme engine
+│   │   ├── list.html            # Article listing layout
+│   │   └── single.html          # Single article layout + interactive reading controls
 │   └── shortcodes/
 │       ├── tier.html            # Shortcode: {{< tier num="1-4" tag="..." >}}
 │       └── tech.html            # Shortcode: {{< tech >}}
 ├── static/
-│   ├── favicon.ico              # Multi-size ICO favicon
-│   ├── images/
-│   │   ├── logo_text_light.png  # Header logo (Light mode)
-│   │   └── logo_text_dark.png   # Header logo (Dark mode)
+│   ├── favicon.ico              # Multi-resolution favicon
+│   ├── images/                  # Brand logos & assets
 │   └── js/
-│       └── reader-controls.js   # Progressive enhancement controller (Theme, Tiers, Tech)
-└── public/                      # Compiled production static files
+│       └── reader-controls.js   # Theme toggling & Tier/Tech reader filter engine
+└── public/                      # Compiled production static output
 ```
 
 ---
 
-## Writing Articles & Linking to Tools
+## 7. Writing Articles & Guidelines
 
-Every article in `content/articles/` is written in Markdown and remains **provider-agnostic**. Instead of hardcoding specific service providers in the text, use contextual anchor links to the **Tools & Recommended Providers Directory**:
+Every article in `content/articles/` is written in Markdown and remains **strictly provider-agnostic**.
 
-- Registrar references: `[registrar of your choice](/tools/#registrars)`
-- Email routing references: `[email routing provider](/tools/#email-routing)`
-- Encrypted mail references: `[encrypted email provider](/tools/#encrypted-email)`
-- Password managers & 2FA: `[password manager](/tools/#password-managers)`
-
-### Custom Shortcode Reference:
-1. **Tier Blocks**: `{{< tier num="3" tag="Tier 3: Advanced" >}} ... {{< /tier >}}`
-2. **Technical Deep-Dives**: `{{< tech >}} ... {{< /tech >}}` (dynamically toggled by the Technical Depth switch).
-
----
-
-## State Persistence & URL Sync
-
-`static/js/reader-controls.js` manages state across:
-- **Theme (`data-theme`)**: Persisted in `localStorage.getItem('stop_snooping_theme')`.
-- **Tier Filter (`data-tier-filter`)**: Persisted in `localStorage` and synced with `?tier=4`.
-- **Technical Mode (`.show-technical`)**: Persisted in `localStorage` and synced with `?tech=1`.
-
----
-
-## Cloudflare Pages & Wrangler Deployment
-
-### Manual Deployment via Script
-```bash
-./deploy.sh
-```
-
-### Cloudflare Pages Git Integration Settings
-- **Framework Preset**: `Hugo`
-- **Build Command**: `hugo --minify`
-- **Build Output Directory**: `public`
-- **Environment Variable**: `HUGO_VERSION = 0.165.0`
+- Instead of hardcoding providers directly into article prose, link to the relevant section anchor on the Tools page:
+  - `[custom domain registrar](/tools/#domain-registrars)`
+  - `[email aliasing service](/tools/#email-routing)`
+  - `[encrypted email provider](/tools/#encrypted-email)`
+  - `[password manager](/tools/#password-managers)`
+  - `[hardware security key](/tools/#hardware-authentication)`
+- Use shortcodes for tier evaluations:
+  ```markdown
+  {{< tier num="3" tag="Tier 3: Advanced" >}}
+  Your actionable tier guidance here.
+  {{< /tier >}}
+  ```
+- Use the technical shortcode for deep-dive sections:
+  ```markdown
+  {{< tech >}}
+  Deep technical explanation (hidden by default unless user toggles Technical Depth).
+  {{< /tech >}}
+  ```
