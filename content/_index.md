@@ -5,7 +5,12 @@ description: "Free, strong, and pragmatic privacy advice. Learn to defend your d
 
 # Take back your privacy. Secure your digital identity. Stop the Snooping.
 
-Free, practical, and independent privacy and security advice. Every guide evaluates topics across our 4-tier scale—from default exposures to hardened setups privacy and security focused setup.
+Free, practical, and independent privacy and security advice. Every guide evaluates topics across our 4-tier scale—from default exposures to hardened, privacy-first setups.
+
+<div class="start-here-card">
+  <strong>New to digital privacy?</strong>
+  <p>Start with <a href="/articles/threat-modeling/"><strong>Threat Modeling 101: How to Pick Your Privacy Tier Without Paranoia</strong></a> to figure out what you actually need to protect—and avoid privacy burnout.</p>
+</div>
 
 ---
 

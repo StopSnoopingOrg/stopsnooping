@@ -54,11 +54,15 @@ cat <<EOF > "$FILE_PATH"
 ---
 title: "${TITLE}"
 date: ${CURRENT_DATE}
+lastmod: ${CURRENT_DATE}
 summary: "${SUMMARY}"
 categories: ["${CATEGORY}"]
+draft: true
 ---
 
 Brief introduction explaining why this topic matters and what risks users face in the real world.
+
+{{< diagram src="${SLUG}-hero.svg" caption="Visual overview of the topic across our 4 tiers." >}}
 
 *Use the reading controls above to filter by your privacy tier or toggle technical details.*
 

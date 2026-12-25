@@ -3,7 +3,7 @@
   <header style="border-bottom: none; margin-bottom: 1.5rem; padding-bottom: 0;">
     {{ if eq .Section "articles" }}
       <div style="font-size: 0.85rem; color: var(--text-muted); font-family: monospace; margin-bottom: 0.5rem;">
-        {{ .Date.Format "January 2, 2006" }} • {{ .ReadingTime }} min read
+        {{ .Date.Format "January 2, 2006" }}{{ if and .Lastmod (ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02")) }} • Updated {{ .Lastmod.Format "Jan 2, 2006" }}{{ end }} • {{ .ReadingTime }} min read
       </div>
     {{ end }}
     <h1 style="margin-bottom: 0.75rem;">{{ .Title }}</h1>
@@ -46,7 +46,7 @@
     <hr>
     <div style="font-size: 0.9rem; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
       <a href="/articles/">← Back to all articles</a>
-      <span>Updated: {{ .Date.Format "2006-01-02" }}</span>
+      <span>Updated: {{ if .Lastmod }}{{ .Lastmod.Format "2006-01-02" }}{{ else }}{{ .Date.Format "2006-01-02" }}{{ end }}</span>
     </div>
   {{ end }}
 </article>

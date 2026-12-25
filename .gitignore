@@ -3,6 +3,9 @@ public/
 resources/_gen/
 .hugo_build.lock
 
+# Generated SQLite binary (data/tools.sql is the git source of truth)
+data/tools.db
+
 # Cloudflare Wrangler
 .wrangler/
 

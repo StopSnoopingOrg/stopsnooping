@@ -43,22 +43,22 @@ All articles and comparison matrices evaluate options across 4 standardized tier
 
 ## 4. SQLite Tools Database & Generation Engine
 
-Comparison tables on the [Tools Page](https://stopsnooping.org/tools/) are powered by an SQLite database (`data/tools.db`) containing 240+ vetted tools across 38 categories.
+Comparison tables on the [Tools Page](https://stopsnooping.org/tools/) are powered by an SQLite database (`data/tools.db`, auto-bootstrapped from the version-controlled `data/tools.sql` snapshot) containing 300+ audited tools across 41 categories.
 
 ### Database Schema
 - **`categories`**: `id`, `slug`, `name`, `sort_order`, `description`, `visible` (0/1), `active` (0/1).
-- **`tools`**: `id`, `category_id`, `name`, `url`, `tier` (`T1`–`T4`), `anonymous` (0/1), `open_source` (0/1), `deployment` (`Cloud`, `Hybrid`, `Self Hosted`, `Offline`), `platforms`, `recommended` (`Yes`, `No`, `—`), `affiliate` (0/1), `visible` (0/1), `active` (0/1), `notes`, `pricing`, `jurisdiction`, `type`, `sort_order`.
+- **`tools`**: `id`, `category_id`, `name`, `url`, `tier` (`T1`–`T4`), `anonymous` (0/1), `open_source` (`Full`, `Client`, `No`), `deployment` (`Cloud`, `Hybrid`, `Self Hosted`, `Offline`), `platforms`, `recommended` (`Yes`, `No`, `—`), `affiliate` (0/1), `affiliate_url`, `affiliate_network`, `affiliate_dual_link` (0/1), `affiliate_verified_at`, `previous_breach`, `breach_details`, `notes`, `pricing`, `jurisdiction`, `type`, `last_audited_at`, `sort_order`, `visible` (0/1), `active` (0/1).
 
 ### Markdown Generator (`scripts/generate_tools.py`)
-- Reads active & visible entries from `data/tools.db`.
-- Compiles Markdown comparison tables into `content/tools/_index.md` using `content/tools/_index.template.md`.
+- Auto-imports `data/tools.sql` into `data/tools.db` on fresh clones if missing or newer.
+- Compiles the category TOC, disclosure callout, and Markdown comparison tables (including `Previous Breach` badges and `rel="sponsored"` referral badges) into `content/tools/_index.md` using `content/tools/_index.template.md`.
 - Auto-exports `data/tools.sql` snapshot on every generation run.
 
 ### Tools CLI Management (`scripts/tools_cli.py`)
 Run helper CLI commands to manage the database:
 
 ```bash
-# View database statistics (visible vs hidden count, tier breakdown)
+# View database statistics (visible vs hidden count, tier, breach, & affiliate breakdown)
 python3 scripts/tools_cli.py stats
 
 # List categories and tool counts
@@ -73,10 +73,17 @@ python3 scripts/tools_cli.py show vpn
 # Hide a category from the website
 python3 scripts/tools_cli.py hide vpn
 
-# Export SQLite database to data/tools.sql
-python3 scripts/tools_cli.py export
+# Add an approved referral link (use --dual-link for ad-blocker-blocked networks)
+python3 scripts/tools_cli.py set-affiliate "NextDNS" "https://nextdns.io/?from=..." --network Direct
 
-# Import SQLite database from data/tools.sql
+# Record a verified previous security/privacy incident
+python3 scripts/tools_cli.py set-breach "Example" "2025" "Concise factual summary and remediation."
+
+# Verify DB invariants and all /tools/#anchor links inside published articles
+python3 scripts/tools_cli.py verify
+
+# Export / Import SQLite database from data/tools.sql
+python3 scripts/tools_cli.py export
 python3 scripts/tools_cli.py import
 ```
 
@@ -156,6 +163,10 @@ Every article in `content/articles/` is written in Markdown and remains **strict
   {{< tier num="3" tag="Tier 3: Advanced" >}}
   Your actionable tier guidance here.
   {{< /tier >}}
+  ```
+- Use the diagram shortcode for theme-aware inline SVG figures (stored in `assets/diagrams/`):
+  ```markdown
+  {{< diagram src="example-flow.svg" caption="Accessible caption explaining the visual." >}}
   ```
 - Use the technical shortcode for deep-dive sections:
   ```markdown

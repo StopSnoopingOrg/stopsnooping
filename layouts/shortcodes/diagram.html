@@ -1,0 +1,14 @@
+{{- $src := .Get "src" -}}
+{{- $caption := .Get "caption" -}}
+{{- $alt := .Get "alt" | default $caption -}}
+{{- $res := resources.Get (printf "diagrams/%s" $src) -}}
+{{- if $res -}}
+<figure class="article-figure" role="figure" aria-label="{{ $alt }}">
+  {{ $res.Content | safeHTML }}
+  {{- with $caption }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>
+{{- else -}}
+{{- errorf "diagram shortcode: assets/diagrams/%s not found (called from %s)" $src .Page.File.Path -}}
+{{- end -}}

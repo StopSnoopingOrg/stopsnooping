@@ -1,6 +1,7 @@
-baseURL = "/"
+baseURL = "https://stopsnooping.org/"
 locale = "en-us"
 title = "Stop Snooping"
+ignoreFiles = ['_index\.template\.md$']
 
 [params]
   description = "Free, strong, and pragmatic privacy advice. Learn to defend your digital identity across 4 actionable tiers."
@@ -9,17 +10,25 @@ title = "Stop Snooping"
 
 [menu]
   [[menu.main]]
+    name = "Start Here"
+    url = "/articles/threat-modeling/"
+    weight = 1
+  [[menu.main]]
     name = "Articles"
     url = "/articles/"
-    weight = 1
+    weight = 2
   [[menu.main]]
     name = "Tools"
     url = "/tools/"
-    weight = 2
+    weight = 3
   [[menu.main]]
     name = "About"
     url = "/about/"
-    weight = 3
+    weight = 4
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
 
 [markup]
   [markup.goldmark]

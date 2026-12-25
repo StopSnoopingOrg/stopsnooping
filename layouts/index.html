@@ -9,6 +9,7 @@
     {{ range (where .Site.RegularPages "Section" "articles") }}
       <li class="post-item">
         <div>
+          {{ if .Params.start_here }}<span class="badge badge-start">Start Here</span>{{ end }}
           <a href="{{ .Permalink }}" style="font-weight: 600; font-size: 1.05rem;">
             {{ .Title }}
           </a>

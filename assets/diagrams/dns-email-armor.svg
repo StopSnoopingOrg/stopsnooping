@@ -1,0 +1,70 @@
+<svg viewBox="0 0 720 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dea-title dea-desc">
+  <title id="dea-title">DNS Email Armor: MX, SPF, DKIM, and DMARC</title>
+  <desc id="dea-desc">Technical diagram showing how MX delivers incoming mail while SPF, DKIM, and DMARC p=reject stop spoofed senders from impersonating a custom domain.</desc>
+  <defs>
+    <marker id="dea-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--tech-border)"/></marker>
+    <marker id="dea-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--t3-border)"/></marker>
+    <marker id="dea-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--t1-border)"/></marker>
+  </defs>
+  <style>
+    .dea-s { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .dea-m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <rect x="8" y="8" width="704" height="249" rx="10" fill="var(--surface-subtle)" stroke="var(--tech-border)" stroke-width="1.5"/>
+  <text x="24" y="32" class="dea-m" font-size="11" font-weight="700" fill="var(--tech-text)">CUSTOM DOMAIN DNS AUTHENTICATION PIPELINE (yourdomain.com)</text>
+
+  <!-- Top: Inbound MX -->
+  <rect x="24" y="48" width="150" height="54" rx="7" fill="var(--surface-elevated)" stroke="var(--border)"/>
+  <text x="99" y="70" text-anchor="middle" class="dea-s" font-size="11.5" font-weight="700" fill="var(--text)">Inbound Sender</text>
+  <text x="99" y="88" text-anchor="middle" class="dea-m" font-size="9.5" fill="var(--text-muted)">To: shop@yourdomain.com</text>
+
+  <line x1="174" y1="75" x2="226" y2="75" stroke="var(--tech-border)" stroke-width="1.75" marker-end="url(#dea-blue)"/>
+
+  <rect x="232" y="48" width="212" height="54" rx="7" fill="var(--tech-bg)" stroke="var(--tech-border)"/>
+  <text x="338" y="69" text-anchor="middle" class="dea-m" font-size="11.5" font-weight="700" fill="var(--tech-text)">MX Record (Inbound)</text>
+  <text x="338" y="87" text-anchor="middle" class="dea-s" font-size="10" fill="var(--text-muted)">Points mail to your alias / mailbox host</text>
+
+  <line x1="444" y1="75" x2="496" y2="75" stroke="var(--t3-border)" stroke-width="1.75" marker-end="url(#dea-green)"/>
+
+  <rect x="502" y="48" width="194" height="54" rx="7" fill="var(--t3-bg)" stroke="var(--t3-border)"/>
+  <text x="599" y="70" text-anchor="middle" class="dea-s" font-size="11.5" font-weight="700" fill="var(--t3-text)">Your Routing / Mailbox</text>
+  <text x="599" y="88" text-anchor="middle" class="dea-s" font-size="10" fill="var(--text-muted)">Delivers or drops via alias rule</text>
+
+  <!-- Divider -->
+  <line x1="24" y1="118" x2="696" y2="118" stroke="var(--border)" stroke-dasharray="4 4"/>
+
+  <!-- Bottom: Outbound Anti-Spoofing -->
+  <rect x="24" y="134" width="150" height="46" rx="7" fill="var(--t3-bg)" stroke="var(--t3-border)"/>
+  <text x="99" y="154" text-anchor="middle" class="dea-s" font-size="11" font-weight="700" fill="var(--t3-text)">Authorized Outbound</text>
+  <text x="99" y="170" text-anchor="middle" class="dea-s" font-size="9.5" fill="var(--text-muted)">Your real relay / mailbox</text>
+
+  <rect x="24" y="192" width="150" height="46" rx="7" fill="var(--t1-bg)" stroke="var(--t1-border)"/>
+  <text x="99" y="212" text-anchor="middle" class="dea-s" font-size="11" font-weight="700" fill="var(--t1-text)">Spoofed Phisher</text>
+  <text x="99" y="228" text-anchor="middle" class="dea-s" font-size="9.5" fill="var(--text-muted)">Forged From: yourdomain</text>
+
+  <!-- Verification box -->
+  <rect x="232" y="134" width="212" height="104" rx="7" fill="var(--surface-elevated)" stroke="var(--tech-border)" stroke-width="1.5"/>
+  <text x="338" y="155" text-anchor="middle" class="dea-m" font-size="11" font-weight="700" fill="var(--tech-text)">Recipient DNS Check</text>
+  <text x="246" y="177" class="dea-m" font-size="10" font-weight="700" fill="var(--text)">SPF:</text>
+  <text x="280" y="177" class="dea-s" font-size="10" fill="var(--text-muted)">Is sender IP allowed?</text>
+  <text x="246" y="198" class="dea-m" font-size="10" font-weight="700" fill="var(--text)">DKIM:</text>
+  <text x="286" y="198" class="dea-s" font-size="10" fill="var(--text-muted)">Valid crypto signature?</text>
+  <text x="246" y="219" class="dea-m" font-size="10" font-weight="700" fill="var(--text)">DMARC:</text>
+  <text x="294" y="219" class="dea-m" font-size="9.5" fill="var(--tech-text)">p=reject; sp=reject</text>
+
+  <line x1="174" y1="157" x2="226" y2="168" stroke="var(--t3-border)" stroke-width="1.75" marker-end="url(#dea-green)"/>
+  <line x1="174" y1="215" x2="226" y2="206" stroke="var(--t1-border)" stroke-width="1.75" marker-end="url(#dea-red)"/>
+
+  <!-- Outcomes -->
+  <rect x="502" y="134" width="194" height="46" rx="7" fill="var(--t3-bg)" stroke="var(--t3-border)"/>
+  <text x="599" y="154" text-anchor="middle" class="dea-s" font-size="11.5" font-weight="700" fill="var(--t3-text)">PASS → Delivered</text>
+  <text x="599" y="170" text-anchor="middle" class="dea-s" font-size="9.5" fill="var(--text-muted)">High inbox deliverability</text>
+
+  <rect x="502" y="192" width="194" height="46" rx="7" fill="var(--t1-bg)" stroke="var(--t1-border)"/>
+  <text x="599" y="212" text-anchor="middle" class="dea-s" font-size="11.5" font-weight="700" fill="var(--t1-text)">FAIL → Dropped</text>
+  <text x="599" y="228" text-anchor="middle" class="dea-s" font-size="9.5" fill="var(--text-muted)">Spoofed mail rejected outright</text>
+
+  <line x1="444" y1="164" x2="496" y2="157" stroke="var(--t3-border)" stroke-width="1.75" marker-end="url(#dea-green)"/>
+  <line x1="444" y1="210" x2="496" y2="215" stroke="var(--t1-border)" stroke-width="1.75" marker-end="url(#dea-red)"/>
+</svg>

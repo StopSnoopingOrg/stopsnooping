@@ -10,9 +10,17 @@
   <ul class="post-list">
     {{ range .Pages }}
       <li class="post-item">
-        <a href="{{ .Permalink }}" style="font-weight: 600; font-size: 1.05rem;">
-          {{ .Title }}
-        </a>
+        <div>
+          {{ if .Params.start_here }}<span class="badge badge-start">Start Here</span>{{ end }}
+          <a href="{{ .Permalink }}" style="font-weight: 600; font-size: 1.05rem;">
+            {{ .Title }}
+          </a>
+          {{ with .Params.summary }}
+            <p style="margin: 0.25rem 0 0 0; font-size: 0.88rem; color: var(--text-muted);">
+              {{ . }}
+            </p>
+          {{ end }}
+        </div>
         <span class="post-date">{{ .Date.Format "2006-01-02" }}</span>
       </li>
     {{ end }}

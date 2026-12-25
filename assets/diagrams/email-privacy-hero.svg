@@ -1,0 +1,91 @@
+<svg viewBox="0 0 720 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ep-hero-title ep-hero-desc">
+  <title id="ep-hero-title">The Master Key Problem vs. Compartmentalized Email Aliases</title>
+  <desc id="ep-hero-desc">Comparison showing how reusing a single email links accounts across data brokers and breaches, whereas per-site custom-domain aliases isolate breaches with a killswitch.</desc>
+  <defs>
+    <marker id="eph-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--t1-border)"/>
+    </marker>
+    <marker id="eph-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--t3-border)"/>
+    </marker>
+  </defs>
+
+  <style>
+    .eph-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .eph-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <!-- Left Panel: Tier 1 Exposed -->
+  <rect x="10" y="10" width="340" height="290" rx="10" fill="var(--t1-bg)" stroke="var(--t1-border)" stroke-width="1.5"/>
+  <text x="26" y="34" class="eph-sans" font-size="11" font-weight="700" fill="var(--t1-text)" letter-spacing="0.06em">TIER 1 · EXPOSED</text>
+  <text x="26" y="54" class="eph-sans" font-size="15" font-weight="700" fill="var(--text)">One Email = One Master Key</text>
+
+  <!-- Central exposed email -->
+  <rect x="26" y="122" width="132" height="44" rx="7" fill="var(--surface-elevated)" stroke="var(--t1-border)" stroke-width="1.5"/>
+  <text x="92" y="141" text-anchor="middle" class="eph-mono" font-size="10.5" font-weight="700" fill="var(--t1-text)">you@gmail.com</text>
+  <text x="92" y="156" text-anchor="middle" class="eph-sans" font-size="9.5" fill="var(--text-muted)">Same address everywhere</text>
+
+  <!-- Services on left -->
+  <rect x="206" y="74" width="128" height="32" rx="6" fill="var(--surface-elevated)" stroke="var(--border)"/>
+  <text x="270" y="94" text-anchor="middle" class="eph-sans" font-size="11.5" font-weight="600" fill="var(--text)">Bank &amp; Finance</text>
+
+  <rect x="206" y="116" width="128" height="32" rx="6" fill="var(--surface-elevated)" stroke="var(--t1-border)" stroke-width="1.5"/>
+  <text x="270" y="136" text-anchor="middle" class="eph-sans" font-size="11.5" font-weight="700" fill="var(--t1-text)">Store (Breached!)</text>
+
+  <rect x="206" y="158" width="128" height="32" rx="6" fill="var(--surface-elevated)" stroke="var(--border)"/>
+  <text x="270" y="178" text-anchor="middle" class="eph-sans" font-size="11.5" font-weight="600" fill="var(--text)">Social &amp; Forums</text>
+
+  <rect x="206" y="200" width="128" height="32" rx="6" fill="var(--surface-elevated)" stroke="var(--border)"/>
+  <text x="270" y="220" text-anchor="middle" class="eph-sans" font-size="11.5" font-weight="600" fill="var(--text)">Data Brokers</text>
+
+  <!-- Arrows -->
+  <line x1="158" y1="136" x2="202" y2="92" stroke="var(--t1-border)" stroke-width="1.5" marker-end="url(#eph-red)"/>
+  <line x1="158" y1="142" x2="202" y2="132" stroke="var(--t1-border)" stroke-width="2" marker-end="url(#eph-red)"/>
+  <line x1="158" y1="148" x2="202" y2="174" stroke="var(--t1-border)" stroke-width="1.5" marker-end="url(#eph-red)"/>
+  <line x1="158" y1="154" x2="202" y2="214" stroke="var(--t1-border)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#eph-red)"/>
+
+  <!-- Consequence footer -->
+  <rect x="26" y="248" width="308" height="38" rx="6" fill="var(--surface-elevated)" stroke="var(--t1-border)"/>
+  <text x="180" y="264" text-anchor="middle" class="eph-sans" font-size="11" font-weight="700" fill="var(--t1-text)">Zero Containment</text>
+  <text x="180" y="279" text-anchor="middle" class="eph-sans" font-size="9.5" fill="var(--text-muted)">Broker profiling • Credential stuffing • Permanent spam</text>
+
+  <!-- Right Panel: Tier 3/4 Compartmentalized -->
+  <rect x="370" y="10" width="340" height="290" rx="10" fill="var(--t3-bg)" stroke="var(--t3-border)" stroke-width="1.5"/>
+  <text x="386" y="34" class="eph-sans" font-size="11" font-weight="700" fill="var(--t3-text)" letter-spacing="0.06em">TIER 3 / 4 · COMPARTMENTALIZED</text>
+  <text x="386" y="54" class="eph-sans" font-size="15" font-weight="700" fill="var(--text)">Unique Aliases + Instant Killswitch</text>
+
+  <!-- Alias pills -->
+  <rect x="386" y="74" width="128" height="32" rx="6" fill="var(--surface-elevated)" stroke="var(--t3-border)"/>
+  <text x="450" y="94" text-anchor="middle" class="eph-mono" font-size="10" font-weight="600" fill="var(--text)">bank@you.tld</text>
+
+  <rect x="386" y="116" width="128" height="32" rx="6" fill="var(--t1-bg)" stroke="var(--t1-border)" stroke-dasharray="4 2"/>
+  <text x="450" y="136" text-anchor="middle" class="eph-mono" font-size="10" font-weight="700" fill="var(--t1-text)">shop@you.tld ✕</text>
+
+  <rect x="386" y="158" width="128" height="32" rx="6" fill="var(--surface-elevated)" stroke="var(--t3-border)"/>
+  <text x="450" y="178" text-anchor="middle" class="eph-mono" font-size="10" font-weight="600" fill="var(--text)">forum@you.tld</text>
+
+  <rect x="386" y="200" width="128" height="32" rx="6" fill="var(--surface-elevated)" stroke="var(--t3-border)"/>
+  <text x="450" y="220" text-anchor="middle" class="eph-mono" font-size="10" font-weight="600" fill="var(--text)">news@you.tld</text>
+
+  <!-- Router / Private Inbox -->
+  <rect x="558" y="96" width="136" height="44" rx="7" fill="var(--surface-elevated)" stroke="var(--t3-border)" stroke-width="1.5"/>
+  <text x="626" y="115" text-anchor="middle" class="eph-sans" font-size="11.5" font-weight="700" fill="var(--t3-text)">Alias Router</text>
+  <text x="626" y="130" text-anchor="middle" class="eph-sans" font-size="9.5" fill="var(--text-muted)">Drops leaked alias</text>
+
+  <rect x="558" y="168" width="136" height="44" rx="7" fill="var(--t4-bg)" stroke="var(--t4-border)" stroke-width="1.5"/>
+  <text x="626" y="187" text-anchor="middle" class="eph-sans" font-size="11.5" font-weight="700" fill="var(--t4-text)">Private Inbox</text>
+  <text x="626" y="202" text-anchor="middle" class="eph-sans" font-size="9.5" fill="var(--text-muted)">Real address hidden</text>
+
+  <!-- Routing arrows -->
+  <line x1="514" y1="90" x2="554" y2="110" stroke="var(--t3-border)" stroke-width="1.5" marker-end="url(#eph-green)"/>
+  <line x1="514" y1="132" x2="544" y2="132" stroke="var(--t1-border)" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="549" y="136" text-anchor="middle" class="eph-sans" font-size="12" font-weight="700" fill="var(--t1-text)">✕</text>
+  <line x1="514" y1="174" x2="554" y2="128" stroke="var(--t3-border)" stroke-width="1.5" marker-end="url(#eph-green)"/>
+  <line x1="514" y1="216" x2="554" y2="136" stroke="var(--t3-border)" stroke-width="1.5" marker-end="url(#eph-green)"/>
+  <line x1="626" y1="140" x2="626" y2="164" stroke="var(--t3-border)" stroke-width="2" marker-end="url(#eph-green)"/>
+
+  <!-- Benefit footer -->
+  <rect x="386" y="248" width="308" height="38" rx="6" fill="var(--surface-elevated)" stroke="var(--t3-border)"/>
+  <text x="540" y="264" text-anchor="middle" class="eph-sans" font-size="11" font-weight="700" fill="var(--t3-text)">Breach Attribution &amp; Zero Lock-in</text>
+  <text x="540" y="279" text-anchor="middle" class="eph-sans" font-size="9.5" fill="var(--text-muted)">Leak attribution • 1-click killswitch • Own domain</text>
+</svg>

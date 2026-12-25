@@ -1,0 +1,42 @@
+<svg viewBox="0 0 720 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mtp-title mtp-desc">
+  <title id="mtp-title">Example Mix-and-Match Privacy Profile</title>
+  <desc id="mtp-desc">Diagram showing that a single person can sensibly combine different tiers across different parts of their digital life: Tier 4 for crown-jewel accounts, Tier 3 for everyday communication and browsing, and Tier 2 for low-sensitivity convenience apps.</desc>
+  <style>
+    .mtp-s { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mtp-m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <rect x="8" y="8" width="704" height="249" rx="10" fill="var(--surface-subtle)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="24" y="34" class="mtp-s" font-size="13" font-weight="700" fill="var(--text)">Privacy Isn't All-or-Nothing: A Realistic Mix-and-Match Profile</text>
+  <text x="24" y="52" class="mtp-s" font-size="10.5" fill="var(--text-muted)">Match your defense tier to the sensitivity of each asset rather than forcing everything into Tier 4.</text>
+
+  <!-- Card 1: Crown Jewels (T4) -->
+  <rect x="24" y="68" width="214" height="170" rx="8" fill="var(--t4-bg)" stroke="var(--t4-border)" stroke-width="1.5"/>
+  <text x="38" y="90" class="mtp-m" font-size="10.5" font-weight="700" fill="var(--t4-text)">TIER 4 · CROWN JEWELS</text>
+  <text x="38" y="110" class="mtp-s" font-size="13" font-weight="700" fill="var(--text)">Maximum Protection</text>
+  <text x="38" y="133" class="mtp-s" font-size="10.5" fill="var(--text)">• Password vault + backups</text>
+  <text x="38" y="153" class="mtp-s" font-size="10.5" fill="var(--text)">• Primary encrypted mailbox</text>
+  <text x="38" y="173" class="mtp-s" font-size="10.5" fill="var(--text)">• Banking &amp; tax accounts</text>
+  <text x="38" y="193" class="mtp-s" font-size="10.5" fill="var(--text)">• Dual hardware FIDO2 keys</text>
+  <text x="38" y="223" class="mtp-s" font-size="9.5" font-weight="700" fill="var(--t4-text)">High consequence if lost</text>
+
+  <!-- Card 2: Daily Life (T3) -->
+  <rect x="253" y="68" width="214" height="170" rx="8" fill="var(--t3-bg)" stroke="var(--t3-border)" stroke-width="1.5"/>
+  <text x="267" y="90" class="mtp-m" font-size="10.5" font-weight="700" fill="var(--t3-text)">TIER 3 · DAILY LIFE</text>
+  <text x="267" y="110" class="mtp-s" font-size="13" font-weight="700" fill="var(--text)">Pragmatic Standard</text>
+  <text x="267" y="133" class="mtp-s" font-size="10.5" fill="var(--text)">• Custom-domain email aliases</text>
+  <text x="267" y="153" class="mtp-s" font-size="10.5" fill="var(--text)">• Hardened browser + blocker</text>
+  <text x="267" y="173" class="mtp-s" font-size="10.5" fill="var(--text)">• Encrypted filtering DNS</text>
+  <text x="267" y="193" class="mtp-s" font-size="10.5" fill="var(--text)">• E2EE chat &amp; cloud files</text>
+  <text x="267" y="223" class="mtp-s" font-size="9.5" font-weight="700" fill="var(--t3-text)">Low friction, daily habit</text>
+
+  <!-- Card 3: Low-Risk Convenience (T2) -->
+  <rect x="482" y="68" width="214" height="170" rx="8" fill="var(--t2-bg)" stroke="var(--t2-border)" stroke-width="1.5"/>
+  <text x="496" y="90" class="mtp-m" font-size="10.5" font-weight="700" fill="var(--t2-text)">TIER 2 · CONVENIENCE</text>
+  <text x="496" y="110" class="mtp-s" font-size="13" font-weight="700" fill="var(--text)">Contained Exposure</text>
+  <text x="496" y="133" class="mtp-s" font-size="10.5" fill="var(--text)">• Streaming &amp; gaming boxes</text>
+  <text x="496" y="153" class="mtp-s" font-size="10.5" fill="var(--text)">• Mandatory work/school apps</text>
+  <text x="496" y="173" class="mtp-s" font-size="10.5" fill="var(--text)">• Throwaway store accounts</text>
+  <text x="496" y="193" class="mtp-s" font-size="10.5" fill="var(--text)">• Isolated by alias + password</text>
+  <text x="496" y="223" class="mtp-s" font-size="9.5" font-weight="700" fill="var(--t2-text)">Never shares secrets w/ T4</text>
+</svg>

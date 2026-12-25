@@ -12,14 +12,18 @@ Use this checklist when adding a referral or affiliate link to the tools directo
 
 ## Add it to the repository
 
-- [ ] Review the provider independently against the tier, anonymity, open-source, deployment, platform, jurisdiction, pricing, and recommendation criteria. A referral link is not evidence for any of these fields.
-- [ ] Update the matching entry in `scripts/init_tools_db.py`: set `url` to the approved referral URL and set `affiliate` to `1`. Leave `affiliate` at `0` when no active referral relationship exists.
-- [ ] Keep the provider's normal destination in the URL when no referral program is available. Never invent a referral code or modify a URL just to mark a row as affiliated.
-- [ ] Regenerate the directory and SQL snapshot with `python3 scripts/generate_tools.py`. This updates `content/tools/_index.md` and `data/tools.sql` from the SQLite source of truth.
-- [ ] Confirm the generated row appears in the correct category and that the displayed URL is the approved HTTPS referral URL.
-- [ ] Make sure the site's disclosure remains accurate. The current disclosure is in `content/about.md`; update it if the funding or referral policy changes.
+- [ ] Review the provider independently against the tier, anonymity, open-source, deployment, platform, jurisdiction, pricing, previous-breach, and recommendation criteria. A referral link never influences any of these fields.
+- [ ] Keep `url` set to the clean canonical destination, and add the approved referral link via CLI:
+  ```bash
+  python3 scripts/tools_cli.py set-affiliate "<Provider Name>" "<approved-https-referral-url>" --network "<Direct|PartnerStack|CJ|Awin|...>" [--dual-link]
+  ```
+  Use `--dual-link` if the affiliate network uses a third-party tracking redirect domain commonly blocked by uBlock Origin or NextDNS; this keeps the provider's name linked to the clean canonical URL and adds an optional labeled `(ref)` link beside it.
+- [ ] Never invent a referral code or modify a URL just to mark a row as affiliated. Leave `affiliate = 0` and `affiliate_url = NULL` when no active approved referral link exists.
+- [ ] Regenerate the directory and SQL snapshot with `python3 scripts/generate_tools.py` (or `./build.sh`). This updates `content/tools/_index.md` and `data/tools.sql` from the SQLite source of truth, adds `rel="sponsored noopener noreferrer"`, and renders the `ref` indicator automatically.
+- [ ] Confirm the generated row appears in the correct category and that the displayed link works in a private window (including with uBlock Origin enabled).
+- [ ] Make sure the site's disclosure remains accurate in both `content/tools/_index.template.md` and `content/about.md`.
 - [ ] Run `./build.sh` and inspect the generated page for broken links, malformed Markdown, or an incorrect provider row.
-- [ ] Record the program name, approval date, URL, and any expiry or review date in the pull request or maintainer notes. Re-check links at least annually and whenever a provider changes its program terms.
+- [ ] Record the program name, approval date, URL, and review date (`affiliate_verified_at`). Re-check links at least annually and whenever a provider changes its program terms.
 
 ## Before publishing
 

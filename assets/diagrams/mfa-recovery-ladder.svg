@@ -1,0 +1,53 @@
+<svg viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mrl-title mrl-desc">
+  <title id="mrl-title">MFA Strength Ladder and Recovery Safety Net</title>
+  <desc id="mrl-desc">Four-step escalation from Password Only (T1) to SMS/Email codes (T2), FOSS Authenticator App or Synced Passkey (T3), and Dual Hardware FIDO2 Keys (T4), backed by an offline emergency recovery kit.</desc>
+  <style>
+    .mrl-s { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mrl-m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <!-- Title -->
+  <text x="14" y="24" class="mrl-s" font-size="12" font-weight="700" fill="var(--text-muted)" letter-spacing="0.05em">MULTI-FACTOR AUTHENTICATION STRENGTH LADDER</text>
+
+  <!-- 4 Ascending Steps -->
+  <!-- Step 1 -->
+  <rect x="14" y="114" width="162" height="84" rx="8" fill="var(--t1-bg)" stroke="var(--t1-border)" stroke-width="1.5"/>
+  <text x="26" y="135" class="mrl-m" font-size="10.5" font-weight="700" fill="var(--t1-text)">T1 · EXPOSED</text>
+  <text x="26" y="155" class="mrl-s" font-size="12" font-weight="700" fill="var(--text)">Password Only</text>
+  <text x="26" y="173" class="mrl-s" font-size="9.5" fill="var(--text-muted)">Single point of failure</text>
+  <text x="26" y="187" class="mrl-s" font-size="9.5" fill="var(--text-muted)">No second factor</text>
+
+  <!-- Step 2 -->
+  <rect x="190" y="90" width="162" height="108" rx="8" fill="var(--t2-bg)" stroke="var(--t2-border)" stroke-width="1.5"/>
+  <text x="202" y="111" class="mrl-m" font-size="10.5" font-weight="700" fill="var(--t2-text)">T2 · BASIC</text>
+  <text x="202" y="131" class="mrl-s" font-size="12" font-weight="700" fill="var(--text)">SMS / Email Codes</text>
+  <text x="202" y="150" class="mrl-s" font-size="9.5" fill="var(--text-muted)">Blocks simple stuffing,</text>
+  <text x="202" y="164" class="mrl-s" font-size="9.5" fill="var(--text-muted)">but vulnerable to SIM</text>
+  <text x="202" y="178" class="mrl-s" font-size="9.5" fill="var(--text-muted)">swaps &amp; phishing</text>
+
+  <!-- Step 3 -->
+  <rect x="366" y="64" width="162" height="134" rx="8" fill="var(--t3-bg)" stroke="var(--t3-border)" stroke-width="1.5"/>
+  <text x="378" y="85" class="mrl-m" font-size="10.5" font-weight="700" fill="var(--t3-text)">T3 · RECOMMENDED</text>
+  <text x="378" y="105" class="mrl-s" font-size="12" font-weight="700" fill="var(--text)">FOSS TOTP App &amp;</text>
+  <text x="378" y="121" class="mrl-s" font-size="12" font-weight="700" fill="var(--text)">Synced Passkeys</text>
+  <text x="378" y="142" class="mrl-s" font-size="9.5" fill="var(--text-muted)">Offline-capable codes,</text>
+  <text x="378" y="156" class="mrl-s" font-size="9.5" fill="var(--text-muted)">easy encrypted export,</text>
+  <text x="378" y="170" class="mrl-s" font-size="9.5" fill="var(--text-muted)">phishing-resistant logins</text>
+  <text x="378" y="186" class="mrl-s" font-size="9.5" font-weight="700" fill="var(--t3-text)">Best daily balance</text>
+
+  <!-- Step 4 -->
+  <rect x="542" y="38" width="164" height="160" rx="8" fill="var(--t4-bg)" stroke="var(--t4-border)" stroke-width="1.5"/>
+  <text x="554" y="59" class="mrl-m" font-size="10.5" font-weight="700" fill="var(--t4-text)">T4 · SECURE</text>
+  <text x="554" y="79" class="mrl-s" font-size="12" font-weight="700" fill="var(--text)">Dual Hardware</text>
+  <text x="554" y="95" class="mrl-s" font-size="12" font-weight="700" fill="var(--text)">FIDO2 Keys</text>
+  <text x="554" y="116" class="mrl-s" font-size="9.5" fill="var(--text-muted)">Device-bound private</text>
+  <text x="554" y="130" class="mrl-s" font-size="9.5" fill="var(--text-muted)">keys (USB-C / NFC).</text>
+  <text x="554" y="144" class="mrl-s" font-size="9.5" fill="var(--text-muted)">Requires physical tap.</text>
+  <text x="554" y="160" class="mrl-s" font-size="9.5" fill="var(--text-muted)">Always enroll 2+ keys!</text>
+  <text x="554" y="182" class="mrl-s" font-size="9.5" font-weight="700" fill="var(--t4-text)">Highest resistance</text>
+
+  <!-- Recovery Foundation Bar -->
+  <rect x="14" y="212" width="692" height="48" rx="8" fill="var(--tech-bg)" stroke="var(--tech-border)" stroke-width="1.5"/>
+  <text x="30" y="232" class="mrl-m" font-size="10.5" font-weight="700" fill="var(--tech-text)">RECOVERY FOUNDATION (REQUIRED FOR T3 &amp; T4)</text>
+  <text x="30" y="249" class="mrl-s" font-size="10.5" fill="var(--text)">1. Offline paper emergency sheet (vault passphrase + recovery codes)  •  2. Spare enrolled security key  •  3. Tested encrypted backup</text>
+</svg>

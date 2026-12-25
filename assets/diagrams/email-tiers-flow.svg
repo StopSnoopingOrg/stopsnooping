@@ -1,0 +1,90 @@
+<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="etf-title etf-desc">
+  <title id="etf-title">The 4 Tiers of Email Privacy Routing</title>
+  <desc id="etf-desc">Four horizontal rows showing mail flow across Tier 1 Exposed, Tier 2 Basic, Tier 3 Advanced custom domain routing, and Tier 4 Secure zero-access encrypted mailbox with persona separation.</desc>
+  <defs>
+    <marker id="etf-m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--t1-border)"/></marker>
+    <marker id="etf-m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--t2-border)"/></marker>
+    <marker id="etf-m3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--t3-border)"/></marker>
+    <marker id="etf-m4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--t4-border)"/></marker>
+  </defs>
+  <style>
+    .etf-s { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .etf-m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <!-- Row 1: Tier 1 -->
+  <rect x="8" y="10" width="704" height="72" rx="8" fill="var(--t1-bg)" stroke="var(--t1-border)" stroke-width="1.5"/>
+  <rect x="18" y="22" width="84" height="48" rx="6" fill="var(--surface-elevated)" stroke="var(--t1-border)"/>
+  <text x="60" y="42" text-anchor="middle" class="etf-m" font-size="12" font-weight="700" fill="var(--t1-text)">TIER 1</text>
+  <text x="60" y="58" text-anchor="middle" class="etf-s" font-size="10.5" font-weight="600" fill="var(--text-muted)">Exposed</text>
+
+  <rect x="122" y="26" width="128" height="40" rx="6" fill="var(--surface-elevated)" stroke="var(--border)"/>
+  <text x="186" y="43" text-anchor="middle" class="etf-s" font-size="11" font-weight="600" fill="var(--text)">Every Website</text>
+  <text x="186" y="57" text-anchor="middle" class="etf-m" font-size="9.5" fill="var(--text-muted)">you@gmail.com</text>
+
+  <line x1="250" y1="46" x2="288" y2="46" stroke="var(--t1-border)" stroke-width="1.75" marker-end="url(#etf-m1)"/>
+
+  <rect x="294" y="26" width="176" height="40" rx="6" fill="var(--surface-elevated)" stroke="var(--t1-border)"/>
+  <text x="382" y="43" text-anchor="middle" class="etf-s" font-size="11" font-weight="600" fill="var(--text)">Direct Big-Tech Inbox</text>
+  <text x="382" y="57" text-anchor="middle" class="etf-s" font-size="9.5" fill="var(--text-muted)">Cleartext + permanent exposure</text>
+
+  <text x="490" y="43" class="etf-s" font-size="11" font-weight="700" fill="var(--t1-text)">Avoid</text>
+  <text x="490" y="58" class="etf-s" font-size="10" fill="var(--text-muted)">Breaches cascade across all accounts</text>
+
+  <!-- Row 2: Tier 2 -->
+  <rect x="8" y="92" width="704" height="72" rx="8" fill="var(--t2-bg)" stroke="var(--t2-border)" stroke-width="1.5"/>
+  <rect x="18" y="104" width="84" height="48" rx="6" fill="var(--surface-elevated)" stroke="var(--t2-border)"/>
+  <text x="60" y="124" text-anchor="middle" class="etf-m" font-size="12" font-weight="700" fill="var(--t2-text)">TIER 2</text>
+  <text x="60" y="140" text-anchor="middle" class="etf-s" font-size="10.5" font-weight="600" fill="var(--text-muted)">Basic</text>
+
+  <rect x="122" y="108" width="128" height="40" rx="6" fill="var(--surface-elevated)" stroke="var(--border)"/>
+  <text x="186" y="125" text-anchor="middle" class="etf-s" font-size="11" font-weight="600" fill="var(--text)">+Tag / Apple Relay</text>
+  <text x="186" y="139" text-anchor="middle" class="etf-m" font-size="9.5" fill="var(--text-muted)">you+shop@ / icloud</text>
+
+  <line x1="250" y1="128" x2="288" y2="128" stroke="var(--t2-border)" stroke-width="1.75" marker-end="url(#etf-m2)"/>
+
+  <rect x="294" y="108" width="176" height="40" rx="6" fill="var(--surface-elevated)" stroke="var(--t2-border)"/>
+  <text x="382" y="125" text-anchor="middle" class="etf-s" font-size="11" font-weight="600" fill="var(--text)">Platform-Owned Relay</text>
+  <text x="382" y="139" text-anchor="middle" class="etf-s" font-size="9.5" fill="var(--text-muted)">+tag easily stripped; vendor lock-in</text>
+
+  <text x="490" y="125" class="etf-s" font-size="11" font-weight="700" fill="var(--t2-text)">Minimal Defense</text>
+  <text x="490" y="140" class="etf-s" font-size="10" fill="var(--text-muted)">Low friction, but you don't own it</text>
+
+  <!-- Row 3: Tier 3 -->
+  <rect x="8" y="174" width="704" height="72" rx="8" fill="var(--t3-bg)" stroke="var(--t3-border)" stroke-width="1.5"/>
+  <rect x="18" y="186" width="84" height="48" rx="6" fill="var(--surface-elevated)" stroke="var(--t3-border)"/>
+  <text x="60" y="206" text-anchor="middle" class="etf-m" font-size="12" font-weight="700" fill="var(--t3-text)">TIER 3</text>
+  <text x="60" y="222" text-anchor="middle" class="etf-s" font-size="10.5" font-weight="600" fill="var(--text-muted)">Advanced</text>
+
+  <rect x="122" y="190" width="128" height="40" rx="6" fill="var(--surface-elevated)" stroke="var(--t3-border)"/>
+  <text x="186" y="207" text-anchor="middle" class="etf-s" font-size="11" font-weight="600" fill="var(--text)">Owned Domain</text>
+  <text x="186" y="221" text-anchor="middle" class="etf-m" font-size="9.5" fill="var(--t3-text)">*@yourdomain.com</text>
+
+  <line x1="250" y1="210" x2="288" y2="210" stroke="var(--t3-border)" stroke-width="1.75" marker-end="url(#etf-m3)"/>
+
+  <rect x="294" y="190" width="176" height="40" rx="6" fill="var(--surface-elevated)" stroke="var(--t3-border)"/>
+  <text x="382" y="207" text-anchor="middle" class="etf-s" font-size="11" font-weight="600" fill="var(--text)">Alias / Catch-All Router</text>
+  <text x="382" y="221" text-anchor="middle" class="etf-s" font-size="9.5" fill="var(--text-muted)">Killswitch + portable backend</text>
+
+  <text x="490" y="207" class="etf-s" font-size="11" font-weight="700" fill="var(--t3-text)">Recommended Standard</text>
+  <text x="490" y="222" class="etf-s" font-size="10" fill="var(--text-muted)">Best balance for ~95% of readers</text>
+
+  <!-- Row 4: Tier 4 -->
+  <rect x="8" y="256" width="704" height="72" rx="8" fill="var(--t4-bg)" stroke="var(--t4-border)" stroke-width="1.5"/>
+  <rect x="18" y="268" width="84" height="48" rx="6" fill="var(--surface-elevated)" stroke="var(--t4-border)"/>
+  <text x="60" y="288" text-anchor="middle" class="etf-m" font-size="12" font-weight="700" fill="var(--t4-text)">TIER 4</text>
+  <text x="60" y="304" text-anchor="middle" class="etf-s" font-size="10.5" font-weight="600" fill="var(--text-muted)">Secure</text>
+
+  <rect x="122" y="272" width="128" height="40" rx="6" fill="var(--surface-elevated)" stroke="var(--t4-border)"/>
+  <text x="186" y="289" text-anchor="middle" class="etf-s" font-size="11" font-weight="600" fill="var(--text)">Split Personas</text>
+  <text x="186" y="303" text-anchor="middle" class="etf-m" font-size="9.5" fill="var(--t4-text)">legal / anon domains</text>
+
+  <line x1="250" y1="292" x2="288" y2="292" stroke="var(--t4-border)" stroke-width="1.75" marker-end="url(#etf-m4)"/>
+
+  <rect x="294" y="272" width="176" height="40" rx="6" fill="var(--surface-elevated)" stroke="var(--t4-border)"/>
+  <text x="382" y="289" text-anchor="middle" class="etf-s" font-size="11" font-weight="600" fill="var(--text)">Zero-Access PGP Vault</text>
+  <text x="382" y="303" text-anchor="middle" class="etf-s" font-size="9.5" fill="var(--text-muted)">Encrypted on arrival; no scanning</text>
+
+  <text x="490" y="289" class="etf-s" font-size="11" font-weight="700" fill="var(--t4-text)">Maximum Privacy</text>
+  <text x="490" y="304" class="etf-s" font-size="10" fill="var(--text-muted)">Eliminates cleartext provider access</text>
+</svg>

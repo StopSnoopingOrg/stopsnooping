@@ -1,11 +1,12 @@
 ---
 title: "Password Security: How to Create and Manage Strong Passwords"
 date: 2026-08-28
+lastmod: 2026-12-25
 summary: "A practical four-tier guide to unique passwords, password managers, passkeys, recovery codes, and protecting the account that controls everything else."
 categories: ["auth"]
 ---
 
-Your passwords protect much more than individual websites. An email account can reset other accounts, a shopping account can expose payment details, and a cloud account may contain years of private files. One reused password can therefore turn a single breach into a chain of takeovers.
+Your passwords protect much more than individual websites. An [email account](/articles/email-privacy/) can reset other accounts, a shopping account can expose payment details, and a cloud account may contain years of private files. One reused password can therefore turn a single breach into a chain of takeovers.
 
 The goal is not to memorize dozens of complicated strings. It is to give every important account a unique secret, make the most sensitive accounts resistant to phishing, and keep a reliable way back in when a device is lost.
 
@@ -14,6 +15,8 @@ Three rules explain most of the guidance below:
 1. **Never reuse a password** between accounts. A password leaked by one service must not unlock another.
 2. **Use a password manager** to generate and fill long random passwords instead of inventing them yourself.
 3. **Protect recovery paths** as carefully as the password itself. An exposed recovery email, phone number, or backup code can bypass a strong password.
+
+{{< diagram src="password-security-hero.svg" caption="Reused passwords turn a single minor breach into a domino cascade across email, banking, and cloud storage. An encrypted password vault isolates every account behind a unique random secret." >}}
 
 *Use the reading controls above to filter by your privacy tier or toggle technical details.*
 
@@ -41,7 +44,7 @@ Attackers buy or exchange leaked `username:password` pairs, then run credential-
 Start by changing reused passwords, beginning with your primary email, password-manager account, financial accounts, and cloud storage. A browser's built-in password generator and encrypted system keychain are reasonable starting points when you use one account ecosystem consistently.
 
 - Use a randomly generated password for every new account. Aim for at least 16 characters when the service allows it.
-- Turn on multi-factor authentication (MFA), preferably with a passkey or an authenticator app. SMS is a fallback, not the target.
+- Turn on multi-factor authentication (MFA), preferably with a passkey or an [authenticator app](/tools/#authenticator-2fa). SMS is a fallback, not the target.
 - Keep a separate, memorable passphrase for the password manager or primary device. Make it four or more unrelated words, and never reuse it elsewhere.
 - Save recovery codes offline in a protected location. Do not leave the only copy inside the account you may be locked out of.
 
@@ -61,10 +64,12 @@ For most people, a dedicated [password manager](/tools/#password-managers) is th
 1. Choose a manager with a public security record, independent audits or reproducible source where available, encrypted synchronization, and apps or extensions for the devices you actually use.
 2. Create one long, unique vault passphrase. Write it down while setting up the vault, then store the recovery copy somewhere physically secure. Do not put this passphrase in another online account.
 3. Import existing credentials, identify reused or weak passwords, and replace the most important ones first. Use the manager's generator rather than a human-made pattern.
-4. Enable MFA for the manager itself and for your email account. Add a passkey or [hardware security key](/tools/#hardware-authentication) if the service supports it.
+4. Enable MFA for the manager itself and for your email account using a vetted [authenticator app](/tools/#authenticator-2fa), a passkey, or a [hardware security key](/tools/#hardware-authentication).
 5. Review saved credentials after the migration. Remove old exports, screenshots, browser copies, and duplicate vaults that are no longer protected.
 
-Use passkeys when a site offers them. A passkey uses public-key cryptography: the site stores a public key, while the private key stays on an authorized device or in a protected credential manager. There is no reusable secret for a phishing page to collect. Keep a password and recovery method for services that do not support passkeys yet.
+Use **passkeys** when a site offers them. A passkey uses public-key cryptography: the site stores a public key, while the private key stays inside your credential manager (**synced passkey**, convenient across devices) or locked to a physical security key (**device-bound passkey**, strongest for Tier 4). There is no reusable secret for a phishing page to collect. Keep a strong password and recovery method for services that do not support passkeys yet.
+
+{{< diagram src="passkey-vs-phishing.svg" caption="A real-time phishing proxy can intercept both a password and a 6-digit TOTP code. A passkey or hardware security key verifies the true domain cryptographically and refuses to sign on lookalike sites." >}}
 
 {{< tech >}}
 #### Technical Specifications & Setup Details:
@@ -88,7 +93,7 @@ If your threat model includes targeted phishing, device seizure, provider compro
 High-threat practices include:
 
 - Maintain two or more offline backups of the encrypted vault, stored in separate secure locations. Test that a backup can be opened before relying on it.
-- Use hardware-backed MFA for the password manager, email, and other high-value accounts. Keep a spare key enrolled and stored separately.
+- Use hardware-backed MFA ([hardware security keys](/tools/#hardware-authentication)) with device-bound passkeys for the password manager, email, and other high-value accounts. Keep a spare key enrolled and stored separately.
 - Separate everyday browsing credentials from administrator, work, finance, and recovery identities. Give each identity only the access it needs.
 - Disable automatic filling on untrusted pages and review every login approval. A manager cannot protect you from approving a malicious prompt.
 - Plan the recovery process for injury, travel, device loss, or death. A trusted person should know where the encrypted backup and instructions are without learning your master secret.
@@ -105,9 +110,11 @@ An offline vault reduces exposure to a remote provider, but it transfers respons
 
 ---
 
+{{< diagram src="mfa-recovery-ladder.svg" caption="How authentication layers scale across our four tiers—and why an offline recovery foundation is mandatory before locking down critical accounts." >}}
+
 ### Action Checklist
 
-1. **Today:** Change the password on your primary email account if it is reused anywhere. Turn on MFA and save the recovery codes offline.
+1. **Today:** Change the password on your primary email account if it is reused anywhere. Turn on MFA with an [authenticator app](/tools/#authenticator-2fa) and save the recovery codes offline.
 2. **This week:** Install a reputable [password manager](/tools/#password-managers), create a unique vault passphrase, and migrate your most important accounts.
 3. **During migration:** Generate a unique password for every account. Delete plaintext exports and remove old saved copies from browsers, notes, screenshots, and downloads.
 4. **Next:** Add passkeys or a [hardware security key](/tools/#hardware-authentication) to your password manager, email, and financial accounts where supported.
@@ -115,4 +122,4 @@ An offline vault reduces exposure to a remote provider, but it transfers respons
 
 ---
 
-*See our [Tools & Recommended Providers Directory](/tools/) for vetted password managers and hardware authentication options across all privacy tiers.*
+*See our [Tools & Recommended Providers Directory](/tools/) for vetted [password managers](/tools/#password-managers), [authenticator apps](/tools/#authenticator-2fa), and [hardware authentication](/tools/#hardware-authentication) options—and read [Threat Modeling 101](/articles/threat-modeling/) to choose the right tier for your needs.*

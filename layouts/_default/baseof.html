@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
-  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}">
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Params.summary }}{{ . }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end }}">
   <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }} RSS Feed" href="{{ "index.xml" | absURL }}">
   <!-- Favicons & Manifest -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -13,11 +14,13 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   
-  <!-- Open Graph -->
+  <!-- Open Graph & Social -->
   <meta property="og:title" content="{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ .Site.Title }}">
-  <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Params.summary }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}{{ end }}">
   <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
-  <meta property="og:image" content="/android-chrome-512x512.png">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ with .Params.image }}{{ . | absURL }}{{ else }}{{ "android-chrome-512x512.png" | absURL }}{{ end }}">
+  <meta name="twitter:card" content="summary">
 
   <!-- Anti-Flash Theme Detection -->
   <script>
@@ -40,18 +43,28 @@
       --link-hover: #b91c1c;
       --code-bg: #f4f4f5;
       --card-bg: #fafafa;
+      --surface-elevated: #ffffff;
+      --surface-subtle: #f8fafc;
       --badge-bg: #f4f4f5;
       --badge-text: #3f3f46;
       --t1-border: #dc2626;
       --t1-bg: #fef2f2;
+      --t1-text: #991b1b;
       --t2-border: #eab308;
       --t2-bg: #fefce8;
+      --t2-text: #854d0e;
       --t3-border: #22c55e;
       --t3-bg: #f0fdf4;
+      --t3-text: #166534;
       --t4-border: #15803d;
       --t4-bg: #dcfce7;
+      --t4-text: #14532d;
       --tech-border: #0284c7;
       --tech-bg: #f0f9ff;
+      --tech-text: #0369a1;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+      --warn-text: #92400e;
     }
 
     html[data-theme="dark"] {
@@ -63,18 +76,28 @@
       --link-hover: #fca5a5;
       --code-bg: #161b22;
       --card-bg: #121720;
+      --surface-elevated: #161b22;
+      --surface-subtle: #111827;
       --badge-bg: #1e2633;
       --badge-text: #cbd5e1;
-      --t1-border: rgba(239, 68, 68, 0.5);
-      --t1-bg: rgba(239, 68, 68, 0.08);
-      --t2-border: rgba(234, 179, 8, 0.5);
-      --t2-bg: rgba(234, 179, 8, 0.08);
-      --t3-border: rgba(34, 197, 94, 0.5);
-      --t3-bg: rgba(34, 197, 94, 0.08);
-      --t4-border: rgba(21, 128, 61, 0.85);
-      --t4-bg: rgba(21, 128, 61, 0.16);
-      --tech-border: rgba(56, 189, 248, 0.4);
-      --tech-bg: rgba(14, 165, 233, 0.08);
+      --t1-border: rgba(239, 68, 68, 0.65);
+      --t1-bg: rgba(239, 68, 68, 0.12);
+      --t1-text: #fca5a5;
+      --t2-border: rgba(234, 179, 8, 0.65);
+      --t2-bg: rgba(234, 179, 8, 0.12);
+      --t2-text: #fde047;
+      --t3-border: rgba(34, 197, 94, 0.65);
+      --t3-bg: rgba(34, 197, 94, 0.12);
+      --t3-text: #86efac;
+      --t4-border: rgba(21, 128, 61, 0.9);
+      --t4-bg: rgba(21, 128, 61, 0.2);
+      --t4-text: #4ade80;
+      --tech-border: rgba(56, 189, 248, 0.55);
+      --tech-bg: rgba(14, 165, 233, 0.12);
+      --tech-text: #7dd3fc;
+      --warn-bg: rgba(217, 119, 6, 0.14);
+      --warn-border: rgba(245, 158, 11, 0.55);
+      --warn-text: #fcd34d;
     }
 
     * { box-sizing: border-box; }
@@ -94,6 +117,9 @@
       width: 100%;
       margin: 0 auto;
       padding: 2rem 1.25rem;
+    }
+    .container.container-wide {
+      max-width: 1120px;
     }
 
     /* Header & Nav */
@@ -407,10 +433,158 @@
       margin: 0;
       line-height: 1.5;
     }
+
+    /* Figures & Inline SVG Diagrams */
+    .article-figure {
+      margin: 1.75rem 0;
+      padding: 1rem;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    .article-figure svg,
+    .article-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+    .article-figure figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      text-align: left;
+    }
+
+    /* Start-Here CTA & Info Banners */
+    .start-here-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--link);
+      border-radius: 8px;
+      padding: 1.15rem 1.25rem;
+      margin: 1.5rem 0 2rem 0;
+    }
+    .start-here-card p { margin: 0.4rem 0 0 0; }
+    .disclosure-box {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--tech-border);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin: 1.25rem 0 1.5rem 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .disclosure-box strong { color: var(--text); }
+
+    /* Tools Directory TOC, Responsive Tables & Badges */
+    .tools-toc {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 1.25rem 0 2rem 0;
+      padding: 0.9rem 1rem;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .tools-toc a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text);
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.25rem 0.65rem;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .tools-toc a:hover {
+      border-color: var(--link);
+      color: var(--link);
+    }
+    .tools-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 1rem 0 1.5rem 0;
+    }
+    .tools-table-wrap table {
+      margin: 0;
+      font-size: 0.86rem;
+      min-width: 860px;
+    }
+    .tools-table-wrap th,
+    .tools-table-wrap td {
+      padding: 0.5rem 0.6rem;
+      vertical-align: top;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.2;
+      padding: 0.15rem 0.42rem;
+      border-radius: 4px;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .badge-start {
+      background-color: var(--t1-bg);
+      color: var(--t1-text);
+      border: 1px solid var(--t1-border);
+      margin-right: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge-ref {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--border);
+      margin-left: 0.3rem;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .badge-breach {
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+      cursor: help;
+    }
+    .badge-rec-yes {
+      background-color: var(--t3-bg);
+      color: var(--t3-text);
+      border: 1px solid var(--t3-border);
+    }
+    .badge-rec-no {
+      background-color: var(--t1-bg);
+      color: var(--t1-text);
+      border: 1px solid var(--t1-border);
+    }
+    .tier-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-family: monospace;
+      font-weight: 700;
+      padding: 0.14rem 0.4rem;
+      border-radius: 4px;
+    }
+    .tier-T1 { background: var(--t1-bg); color: var(--t1-text); border: 1px solid var(--t1-border); }
+    .tier-T2 { background: var(--t2-bg); color: var(--t2-text); border: 1px solid var(--t2-border); }
+    .tier-T3 { background: var(--t3-bg); color: var(--t3-text); border: 1px solid var(--t3-border); }
+    .tier-T4 { background: var(--t4-bg); color: var(--t4-text); border: 1px solid var(--t4-border); }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="container{{ if eq .Section "tools" }} container-wide{{ end }}">
     <header>
       <nav>
         <a href="/" class="brand-link" aria-label="Stop Snooping Home">
@@ -451,6 +625,14 @@
                   <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
                 </svg>
                 <span class="username">StopSnoopingOrg</span>
+              </a>
+            </li>
+            <li>
+              <a href="/index.xml" class="social-link">
+                <svg class="svg-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2zm1.5 2.5c5.523 0 10 4.477 10 10a1 1 0 1 1-2 0 8 8 0 0 0-8-8 1 1 0 0 1 0-2zm0 4a6 6 0 0 1 6 6 1 1 0 1 1-2 0 4 4 0 0 0-4-4 1 1 0 0 1 0-2zm.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+                </svg>
+                <span class="username">RSS Feed</span>
               </a>
             </li>
           </ul>

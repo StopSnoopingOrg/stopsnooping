@@ -1,0 +1,59 @@
+<svg viewBox="0 0 720 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pvp-title pvp-desc">
+  <title id="pvp-title">How Passkeys and Hardware Security Keys Defeat Phishing</title>
+  <desc id="pvp-desc">Two-row comparison showing a phishing proxy stealing a password and 6-digit TOTP code versus WebAuthn passkeys cryptographically refusing to sign on a lookalike domain.</desc>
+  <defs>
+    <marker id="pvp-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--t1-border)"/></marker>
+    <marker id="pvp-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--t3-border)"/></marker>
+  </defs>
+  <style>
+    .pvp-s { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .pvp-m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <!-- Top Row: Password + 6-digit Code -->
+  <rect x="8" y="10" width="704" height="122" rx="10" fill="var(--t1-bg)" stroke="var(--t1-border)" stroke-width="1.5"/>
+  <text x="24" y="32" class="pvp-s" font-size="11.5" font-weight="700" fill="var(--t1-text)">PASSWORD + SMS / TOTP CODE — VULNERABLE TO REAL-TIME PHISHING PROXY</text>
+
+  <rect x="24" y="46" width="136" height="68" rx="7" fill="var(--surface-elevated)" stroke="var(--border)"/>
+  <text x="92" y="70" text-anchor="middle" class="pvp-s" font-size="11.5" font-weight="700" fill="var(--text)">You (Tricked)</text>
+  <text x="92" y="88" text-anchor="middle" class="pvp-s" font-size="9.5" fill="var(--text-muted)">Types password +</text>
+  <text x="92" y="102" text-anchor="middle" class="pvp-m" font-size="9.5" fill="var(--t1-text)">code 482910</text>
+
+  <line x1="160" y1="80" x2="210" y2="80" stroke="var(--t1-border)" stroke-width="1.75" marker-end="url(#pvp-red)"/>
+
+  <rect x="216" y="46" width="194" height="68" rx="7" fill="var(--surface-elevated)" stroke="var(--t1-border)" stroke-width="1.5"/>
+  <text x="313" y="68" text-anchor="middle" class="pvp-s" font-size="11" font-weight="700" fill="var(--t1-text)">Fake Lookalike Site</text>
+  <text x="313" y="85" text-anchor="middle" class="pvp-m" font-size="10" fill="var(--text)">bank-login.evil</text>
+  <text x="313" y="102" text-anchor="middle" class="pvp-s" font-size="9.5" fill="var(--text-muted)">Relays secrets instantly</text>
+
+  <line x1="410" y1="80" x2="462" y2="80" stroke="var(--t1-border)" stroke-width="1.75" marker-end="url(#pvp-red)"/>
+
+  <rect x="468" y="46" width="228" height="68" rx="7" fill="var(--surface-elevated)" stroke="var(--t1-border)" stroke-width="1.5"/>
+  <text x="582" y="68" text-anchor="middle" class="pvp-m" font-size="10.5" font-weight="700" fill="var(--text)">bank.com (Real Site)</text>
+  <text x="582" y="86" text-anchor="middle" class="pvp-s" font-size="10.5" font-weight="700" fill="var(--t1-text)">Session Cookie Stolen</text>
+  <text x="582" y="102" text-anchor="middle" class="pvp-s" font-size="9.5" fill="var(--text-muted)">Attacker bypasses MFA in real time</text>
+
+  <!-- Bottom Row: Passkey / Hardware Key -->
+  <rect x="8" y="144" width="704" height="122" rx="10" fill="var(--t3-bg)" stroke="var(--t3-border)" stroke-width="1.5"/>
+  <text x="24" y="166" class="pvp-s" font-size="11.5" font-weight="700" fill="var(--t3-text)">PASSKEY / FIDO2 HARDWARE KEY — CRYPTOGRAPHICALLY DOMAIN-BOUND</text>
+
+  <rect x="24" y="180" width="136" height="68" rx="7" fill="var(--surface-elevated)" stroke="var(--t3-border)"/>
+  <text x="92" y="204" text-anchor="middle" class="pvp-s" font-size="11.5" font-weight="700" fill="var(--text)">Your Device / Key</text>
+  <text x="92" y="221" text-anchor="middle" class="pvp-s" font-size="9.5" fill="var(--text-muted)">Private key bound to</text>
+  <text x="92" y="235" text-anchor="middle" class="pvp-m" font-size="9.5" font-weight="700" fill="var(--t3-text)">bank.com ONLY</text>
+
+  <line x1="160" y1="214" x2="210" y2="214" stroke="var(--t3-border)" stroke-width="1.75" marker-end="url(#pvp-green)"/>
+
+  <rect x="216" y="180" width="194" height="68" rx="7" fill="var(--surface-elevated)" stroke="var(--t3-border)" stroke-width="1.5"/>
+  <text x="313" y="201" text-anchor="middle" class="pvp-s" font-size="11" font-weight="700" fill="var(--text)">Origin Verification</text>
+  <text x="313" y="219" text-anchor="middle" class="pvp-m" font-size="9.5" fill="var(--t1-text)">bank-login.evil ≠ bank.com</text>
+  <text x="313" y="236" text-anchor="middle" class="pvp-s" font-size="9.5" font-weight="700" fill="var(--t3-text)">Browser / Key Refuses to Sign</text>
+
+  <line x1="410" y1="214" x2="450" y2="214" stroke="var(--t1-border)" stroke-width="1.75" stroke-dasharray="4 3"/>
+  <text x="458" y="219" text-anchor="middle" class="pvp-s" font-size="14" font-weight="700" fill="var(--t1-text)">✕</text>
+
+  <rect x="468" y="180" width="228" height="68" rx="7" fill="var(--t4-bg)" stroke="var(--t4-border)" stroke-width="1.5"/>
+  <text x="582" y="203" text-anchor="middle" class="pvp-s" font-size="11.5" font-weight="700" fill="var(--t4-text)">PHISHING BLOCKED</text>
+  <text x="582" y="221" text-anchor="middle" class="pvp-s" font-size="10" fill="var(--text-muted)">No reusable secret leaves your device.</text>
+  <text x="582" y="236" text-anchor="middle" class="pvp-s" font-size="10" fill="var(--text-muted)">Attacker gets nothing to replay.</text>
+</svg>

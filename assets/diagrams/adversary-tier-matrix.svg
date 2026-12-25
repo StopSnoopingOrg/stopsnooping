@@ -1,0 +1,62 @@
+<svg viewBox="0 0 720 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="atm-title atm-desc">
+  <title id="atm-title">Adversary to Tier Defense Matrix</title>
+  <desc id="atm-desc">Grid showing five common digital adversaries—opportunistic criminals, ad-tech and data brokers, network snoops, targeted phishing, and state or device seizure threats—mapped against which Stop Snooping tier effectively defends against each.</desc>
+  <style>
+    .atm-s { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .atm-m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <rect x="8" y="8" width="704" height="299" rx="10" fill="var(--surface-subtle)" stroke="var(--border)" stroke-width="1.5"/>
+
+  <!-- Column headers -->
+  <text x="24" y="36" class="atm-s" font-size="11.5" font-weight="700" fill="var(--text)">WHO ARE YOU DEFENDING AGAINST?</text>
+  <text x="348" y="36" text-anchor="middle" class="atm-m" font-size="11" font-weight="700" fill="var(--t1-text)">T1</text>
+  <text x="438" y="36" text-anchor="middle" class="atm-m" font-size="11" font-weight="700" fill="var(--t2-text)">T2</text>
+  <text x="536" y="36" text-anchor="middle" class="atm-m" font-size="11" font-weight="700" fill="var(--t3-text)">T3</text>
+  <text x="640" y="36" text-anchor="middle" class="atm-m" font-size="11" font-weight="700" fill="var(--t4-text)">T4</text>
+  <line x1="20" y1="48" x2="700" y2="48" stroke="var(--border)"/>
+
+  <!-- Row 1 -->
+  <text x="24" y="75" class="atm-s" font-size="11.5" font-weight="700" fill="var(--text)">Automated Breach &amp; Stuffing Bots</text>
+  <text x="24" y="91" class="atm-s" font-size="9.5" fill="var(--text-muted)">Leaked passwords, mass spam, opportunistic fraud</text>
+  <rect x="314" y="61" width="68" height="26" rx="5" fill="var(--t1-bg)" stroke="var(--t1-border)"/><text x="348" y="78" text-anchor="middle" class="atm-s" font-size="10" font-weight="700" fill="var(--t1-text)">Exposed</text>
+  <rect x="400" y="61" width="76" height="26" rx="5" fill="var(--t2-bg)" stroke="var(--t2-border)"/><text x="438" y="78" text-anchor="middle" class="atm-s" font-size="10" font-weight="700" fill="var(--t2-text)">Partial</text>
+  <rect x="494" y="61" width="84" height="26" rx="5" fill="var(--t3-bg)" stroke="var(--t3-border)"/><text x="536" y="78" text-anchor="middle" class="atm-s" font-size="10" font-weight="700" fill="var(--t3-text)">Blocked</text>
+  <rect x="598" y="61" width="84" height="26" rx="5" fill="var(--t4-bg)" stroke="var(--t4-border)"/><text x="640" y="78" text-anchor="middle" class="atm-s" font-size="10" font-weight="700" fill="var(--t4-text)">Blocked</text>
+  <line x1="20" y1="100" x2="700" y2="100" stroke="var(--border)" stroke-opacity="0.6"/>
+
+  <!-- Row 2 -->
+  <text x="24" y="124" class="atm-s" font-size="11.5" font-weight="700" fill="var(--text)">Ad-Tech &amp; Data Brokers</text>
+  <text x="24" y="140" class="atm-s" font-size="9.5" fill="var(--text-muted)">Cross-site profiling, email correlation, tracking pixels</text>
+  <rect x="314" y="110" width="68" height="26" rx="5" fill="var(--t1-bg)" stroke="var(--t1-border)"/><text x="348" y="127" text-anchor="middle" class="atm-s" font-size="10" font-weight="700" fill="var(--t1-text)">Exposed</text>
+  <rect x="400" y="110" width="76" height="26" rx="5" fill="var(--t2-bg)" stroke="var(--t2-border)"/><text x="438" y="127" text-anchor="middle" class="atm-s" font-size="10" font-weight="700" fill="var(--t2-text)">Partial</text>
+  <rect x="494" y="110" width="84" height="26" rx="5" fill="var(--t3-bg)" stroke="var(--t3-border)"/><text x="536" y="127" text-anchor="middle" class="atm-s" font-size="10" font-weight="700" fill="var(--t3-text)">Strong</text>
+  <rect x="598" y="110" width="84" height="26" rx="5" fill="var(--t4-bg)" stroke="var(--t4-border)"/><text x="640" y="127" text-anchor="middle" class="atm-s" font-size="10" font-weight="700" fill="var(--t4-text)">Blocked</text>
+  <line x1="20" y1="149" x2="700" y2="149" stroke="var(--border)" stroke-opacity="0.6"/>
+
+  <!-- Row 3 -->
+  <text x="24" y="173" class="atm-s" font-size="11.5" font-weight="700" fill="var(--text)">ISP, Public Wi-Fi &amp; Local Snoops</text>
+  <text x="24" y="189" class="atm-s" font-size="9.5" fill="var(--text-muted)">Plaintext DNS logging, traffic monitoring, rogue hotspots</text>
+  <rect x="314" y="159" width="68" height="26" rx="5" fill="var(--t1-bg)" stroke="var(--t1-border)"/><text x="348" y="176" text-anchor="middle" class="atm-s" font-size="10" font-weight="700" fill="var(--t1-text)">Exposed</text>
+  <rect x="400" y="159" width="76" height="26" rx="5" fill="var(--t2-bg)" stroke="var(--t2-border)"/><text x="438" y="176" text-anchor="middle" class="atm-s" font-size="10" font-weight="700" fill="var(--t2-text)">Minimal</text>
+  <rect x="494" y="159" width="84" height="26" rx="5" fill="var(--t3-bg)" stroke="var(--t3-border)"/><text x="536" y="176" text-anchor="middle" class="atm-s" font-size="10" font-weight="700" fill="var(--t3-text)">Strong</text>
+  <rect x="598" y="159" width="84" height="26" rx="5" fill="var(--t4-bg)" stroke="var(--t4-border)"/><text x="640" y="176" text-anchor="middle" class="atm-s" font-size="10" font-weight="700" fill="var(--t4-text)">Blocked</text>
+  <line x1="20" y1="198" x2="700" y2="198" stroke="var(--border)" stroke-opacity="0.6"/>
+
+  <!-- Row 4 -->
+  <text x="24" y="222" class="atm-s" font-size="11.5" font-weight="700" fill="var(--text)">Targeted Phishing &amp; SIM Swaps</text>
+  <text x="24" y="238" class="atm-s" font-size="9.5" fill="var(--text-muted)">Lookalike login pages, account recovery hijacking</text>
+  <rect x="314" y="208" width="68" height="26" rx="5" fill="var(--t1-bg)" stroke="var(--t1-border)"/><text x="348" y="225" text-anchor="middle" class="atm-s" font-size="10" font-weight="700" fill="var(--t1-text)">Exposed</text>
+  <rect x="400" y="208" width="76" height="26" rx="5" fill="var(--t1-bg)" stroke="var(--t1-border)"/><text x="438" y="225" text-anchor="middle" class="atm-s" font-size="10" font-weight="700" fill="var(--t1-text)">Weak</text>
+  <rect x="494" y="208" width="84" height="26" rx="5" fill="var(--t3-bg)" stroke="var(--t3-border)"/><text x="536" y="225" text-anchor="middle" class="atm-s" font-size="10" font-weight="700" fill="var(--t3-text)">Strong</text>
+  <rect x="598" y="208" width="84" height="26" rx="5" fill="var(--t4-bg)" stroke="var(--t4-border)"/><text x="640" y="225" text-anchor="middle" class="atm-s" font-size="10" font-weight="700" fill="var(--t4-text)">Hardened</text>
+  <line x1="20" y1="247" x2="700" y2="247" stroke="var(--border)" stroke-opacity="0.6"/>
+
+  <!-- Row 5 -->
+  <text x="24" y="271" class="atm-s" font-size="11.5" font-weight="700" fill="var(--text)">Targeted Legal, Device Seizure &amp; Spyware</text>
+  <text x="24" y="287" class="atm-s" font-size="9.5" fill="var(--text-muted)">Journalists, activists, high-risk travel, hostile adversaries</text>
+  <rect x="314" y="257" width="68" height="26" rx="5" fill="var(--t1-bg)" stroke="var(--t1-border)"/><text x="348" y="274" text-anchor="middle" class="atm-s" font-size="10" font-weight="700" fill="var(--t1-text)">Exposed</text>
+  <rect x="400" y="257" width="76" height="26" rx="5" fill="var(--t1-bg)" stroke="var(--t1-border)"/><text x="438" y="274" text-anchor="middle" class="atm-s" font-size="10" font-weight="700" fill="var(--t1-text)">Exposed</text>
+  <rect x="494" y="257" width="84" height="26" rx="5" fill="var(--t2-bg)" stroke="var(--t2-border)"/><text x="536" y="274" text-anchor="middle" class="atm-s" font-size="10" font-weight="700" fill="var(--t2-text)">Partial</text>
+  <rect x="598" y="257" width="84" height="26" rx="5" fill="var(--t4-bg)" stroke="var(--t4-border)"/><text x="640" y="274" text-anchor="middle" class="atm-s" font-size="10" font-weight="700" fill="var(--t4-text)">Designed For</text>
+</svg>
